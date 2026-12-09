@@ -1,0 +1,167 @@
+---
+import { getCollection } from "astro:content";
+import "./blog.css";
+
+const allPosts = await getCollection("blog");
+const posts = allPosts.sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+
+const INITIAL_LIMIT = 3;
+const featured = posts[0];
+const others = posts.slice(1);
+const hiddenCount = Math.max(0, posts.length - INITIAL_LIMIT);
+---
+
+<section class="blog" id="blog" aria-labelledby="blog-title">
+  <div class="ps-head">
+    <h2 class="ps-title" id="blog-title">Notes &amp; Writing</h2>
+    <p class="ps-sub">practical notes on the lessons I learned throughout that process.</p>
+  </div>
+
+  {featured && (
+    <article class="bl-feat" id="blFeat">
+      <div
+        class="bl-cover"
+        data-k={featured.data.category.toLowerCase()}
+        aria-hidden={featured.data.cover ? undefined : "true"}
+      >
+        {featured.data.cover && (
+          <img src={featured.data.cover} alt={featured.data.title} loading="eager" />
+        )}
+        <span class="bl-tag">Latest</span>
+        {!featured.data.cover && <span class="bl-idx">01</span>}
+      </div>
+      <div>
+        <div class="bl-meta">
+          <time>{featured.data.date}</time>
+          <i></i>
+          <span>{featured.data.time}</span>
+        </div>
+        <h3>
+          <a class="bl-stretch" href={`/blog/${featured.slug}`}>
+            {featured.data.title}
+          </a>
+        </h3>
+        <p>{featured.data.summary || featured.data.lead}</p>
+        <div class="bl-by">
+          <b aria-hidden="true">B</b>
+          <span>
+            brrzn
+            <small>Web developer &amp; data enthusiast</small>
+          </span>
+        </div>
+        <span class="pd-link">
+          Read article <svg class="i" aria-hidden="true"><use href="#arrow" /></svg>
+        </span>
+      </div>
+    </article>
+  )}
+
+  {others.length > 0 && (
+    <div class="bl-list" id="blList">
+      {others.map((post, i) => {
+        const orderNumber = i + 2;
+        const isExtra = orderNumber > INITIAL_LIMIT;
+
+        return (
+          <article
+            class="bl-row"
+            data-extra={isExtra ? "true" : undefined}
+            hidden={isExtra}
+          >
+            <div
+              class="bl-cover"
+              data-k={post.data.category.toLowerCase()}
+              aria-hidden={post.data.cover ? undefined : "true"}
+            >
+              {post.data.cover && (
+                <img src={post.data.cover} alt={post.data.title} loading="lazy" />
+              )}
+              <span class="bl-tag">{post.data.category}</span>
+              {!post.data.cover && (
+                <span class="bl-idx">{String(orderNumber).padStart(2, "0")}</span>
+              )}
+            </div>
+
+            <div class="bl-row-body">
+              <div class="bl-meta">
+                <time>{post.data.date}</time>
+                <i></i>
+                <span>{post.data.time}</span>
+              </div>
+              <h3>
+                <a href={`/blog/${post.slug}`}>{post.data.title}</a>
+              </h3>
+              <p>{post.data.summary || post.data.lead}</p>
+              <span class="pd-link">
+                Read article <svg class="i" aria-hidden="true"><use href="#arrow" /></svg>
+              </span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  )}
+
+  {hiddenCount > 0 && (
+    <div class="bl-more-wrap">
+      <button
+        type="button"
+        class="bl-more-btn"
+        id="blShowMore"
+        aria-expanded="false"
+        data-hidden-count={hiddenCount}
+      >
+        <span class="bl-more-label">Show more</span>
+        <span class="bl-more-count">+{hiddenCount}</span>
+        <svg class="bl-more-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+    </div>
+  )}
+</section>
+
+<script>
+  const toggleBtn = document.getElementById("blShowMore") as HTMLButtonElement | null;
+  const extraItems = Array.from(
+    document.querySelectorAll<HTMLElement>("#blList .bl-row[data-extra='true']")
+  );
+
+  if (toggleBtn && extraItems.length > 0) {
+    const labelEl = toggleBtn.querySelector<HTMLElement>(".bl-more-label");
+    const countEl = toggleBtn.querySelector<HTMLElement>(".bl-more-count");
+    const hiddenCount = toggleBtn.dataset.hiddenCount || String(extraItems.length);
+    let expanded = false;
+
+    toggleBtn.addEventListener("click", () => {
+      expanded = !expanded;
+      toggleBtn.setAttribute("aria-expanded", String(expanded));
+      toggleBtn.classList.toggle("is-expanded", expanded);
+
+      extraItems.forEach((item, idx) => {
+        if (expanded) {
+          item.hidden = false;
+          item.style.animationDelay = `${idx * 45}ms`;
+          item.classList.add("is-revealing");
+        } else {
+          item.hidden = true;
+          item.classList.remove("is-revealing");
+        }
+      });
+
+      if (labelEl) {
+        labelEl.textContent = expanded ? "Show less" : "Show more";
+      }
+      if (countEl) {
+        countEl.textContent = expanded ? "03" : `+${hiddenCount}`;
+      }
+
+      if (!expanded) {
+        const blogSection = document.getElementById("blog");
+        blogSection?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+</script>

@@ -1,0 +1,360 @@
+/* ==========================================================================
+   PROJECTS — Filter Kategori & Grid Proyek
+   ========================================================================== */
+html.fx #proyek {
+  position: sticky;
+  z-index: 0;
+  min-height: 0;
+  transform-origin: 50% calc(100% - 50vh);
+  padding-bottom: 35vh;
+  padding-bottom: 35svh;
+}
+
+/* Pilihan Kategori Proyek */
+.ptabs {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: clamp(28px, 5vw, 64px);
+  margin: 0 auto clamp(36px, 4.5vw, 56px);
+}
+.ptabs button {
+  position: relative;
+  display: block;
+  padding: 0 0 14px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--muted);
+  opacity: 0.5;
+  font: 200 clamp(30px, 4.2vw, 52px)/1 var(--font-display);
+  letter-spacing: -0.055em;
+  transition: opacity 0.35s, color 0.35s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ptabs button::before {
+  content: attr(data-n);
+  position: absolute;
+  top: -4px;
+  right: -22px;
+  font: 400 11px var(--font-mono);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.ptabs button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ptabs button:hover,
+.ptabs button:focus-visible {
+  opacity: 0.85;
+  color: var(--ink);
+}
+.ptabs button:hover::after,
+.ptabs button:focus-visible::after {
+  transform: scaleX(0.28);
+}
+.ptabs button[aria-pressed="true"] {
+  opacity: 1;
+  color: var(--ink);
+}
+.ptabs button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Grid Kartu Proyek */
+.proj {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 48px) clamp(20px, 2.5vw, 32px);
+  align-items: start;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.proj > .p {
+  min-width: 0;
+}
+.proj > .p[hidden] {
+  display: none;
+}
+.proj > .p:nth-child(even) {
+  margin-top: 0;
+}
+@media (min-width: 701px) {
+  .proj > .p.off {
+    margin-top: 44px;
+  }
+}
+
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+.more[hidden] {
+  display: none;
+}
+
+/* ==========================================================================
+   CARD PROYEK — Compact Framed Specimen
+   ========================================================================== */
+.p {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 10px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.42);
+  transition:
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.p:hover {
+  border-color: rgba(28, 28, 26, 0.22);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 18px 36px -20px rgba(28, 28, 26, 0.16);
+}
+
+.js .proj .p {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--pd, 0s),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--pd, 0s);
+}
+.js .proj .p.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.js .proj .p.show.settled {
+  transition:
+    border-color 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.js .proj .p.show.settled:hover {
+  transform: translateY(-4px);
+}
+
+/* Bingkai Mockup 16:9 (Tanpa gap & tanpa crop) */
+.proj .p .shot {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: calc(var(--radius-card) - 4px);
+  background: #f0eee6;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.proj .p .shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(28, 28, 26, 0.06);
+  pointer-events: none;
+}
+
+.proj .p .shot-in {
+  position: absolute;
+  inset: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  will-change: transform;
+}
+
+.proj .p .shot-in img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: calc(var(--radius-card) - 8px);
+  filter: drop-shadow(0 6px 14px rgba(28, 28, 26, 0.07));
+  display: block;
+}
+
+/* Konten Teks & Aksi di Bawah Gambar */
+.proj .p .pb {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 14px 6px 4px;
+}
+.proj .p .pb h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.proj .p .pb p {
+  margin: 0 0 12px;
+  max-width: 46ch;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.proj .p .pb .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.proj .p .pb .tags li {
+  padding: 3px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgba(28, 28, 26, 0.025);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.pb-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 11px;
+  border-top: 1px solid var(--line);
+}
+.pb-actions .pl {
+  margin: 0;
+  gap: 16px;
+}
+
+.proj .p .pd-link {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 14.5px;
+  letter-spacing: -0.02em;
+}
+.p:hover .pd-link svg.i {
+  transform: translateX(4px);
+}
+
+.pl {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.pl a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.pl a:hover {
+  color: var(--ink);
+}
+.pl svg.i {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s;
+}
+.pl a:hover svg.i {
+  transform: translate(2px, -2px);
+}
+
+/* Tombol More / Less */
+#more {
+  gap: 14px;
+  padding: 6px 6px 6px 22px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  background: none;
+  cursor: pointer;
+}
+#more::after {
+  display: none;
+}
+#more:hover {
+  background: rgba(28, 28, 26, 0.05);
+  box-shadow: none;
+  border-color: var(--accent-mid);
+}
+#more b {
+  width: 34px;
+  height: 34px;
+  background: var(--ink);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+#more:hover b {
+  transform: translateY(2px);
+}
+#more[aria-expanded="true"]:hover b {
+  transform: translateY(-2px);
+}
+#more svg.i {
+  width: 16px;
+  height: 16px;
+}
+
+.i-down {
+  transform: rotate(90deg);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+#more[aria-expanded="true"] .i-down {
+  transform: rotate(-90deg);
+}
+#more .lbl-less {
+  display: none;
+}
+#more[aria-expanded="true"] .lbl-more {
+  display: none;
+}
+#more[aria-expanded="true"] .lbl-less {
+  display: inline;
+}
+
+@media (max-width: 700px) {
+  .proj {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .proj > .p.off {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ptabs button,
+  .ptabs button::after,
+  .p {
+    transition: none;
+  }
+}

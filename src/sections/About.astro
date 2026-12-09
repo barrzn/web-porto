@@ -1,0 +1,434 @@
+---
+import { getCollection } from "astro:content";
+import "./about.css";
+
+const totalProyek = (await getCollection("projects")).length;
+---
+
+<section id="tentang" aria-labelledby="tentang-title">
+  <div class="about-head-wrap rv">
+    <span class="eyb">Know Me</span>
+    <h2 class="about-h2" id="tentang-title">
+      About <span class="accent-me">Me</span>
+    </h2>
+    <p class="sec-kicker">
+      Before we move on to the project, let me introduce myself.
+    </p>
+  </div>
+
+  <div class="about-tech">
+    <aside class="rv about-visual" aria-label="Foto profil">
+      <div class="float-photo-wrap">
+        <figure class="float-photo" style="margin:0;">
+          <!-- Ganti src dengan "/images/foto-profil.jpg" jika memakai file lokal di public/images/ -->
+          <img
+            src="/images/profile.jpeg"
+            alt="profile"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </aside>
+
+    <article class="about-copy rv">
+      <header class="ah">
+        <span class="ah-hi">Hi, I’m</span>
+        <h3>Abyan Barirozan</h3>
+        <p>Web developer &amp; data enthusiast</p>
+      </header>
+      <p class="bio">
+        Fresh graduate Informatika Universitas Amikom Yogyakarta yang berfokus
+        pada Web Development serta Data Analyst &amp; Machine Learning. Pada Web
+        Dev, saya membangun website yang tidak hanya sesuai kebutuhan, tetapi
+        juga memberikan kenyamanan bagi pengguna (user-friendly). Pada data,
+        saya mengolah data menjadi insight dan rekomendasi tindakan yang
+        berdampak bagi bisnis maupun pengambilan keputusan.
+      </p>
+      <ul class="trait-chips" aria-label="Soft skills">
+        <li>Attention to Detail</li>
+        <li>Problem Solving</li>
+        <li>Decision Making</li>
+      </ul>
+    </article>
+  </div>
+
+  <div class="tech-marquee rv">
+    <div class="tech-marquee-viewport" id="techViewport">
+      <div class="tech-marquee-track" id="techMarquee" aria-hidden="true"></div>
+    </div>
+    <button
+      class="tech-more"
+      id="techMore"
+      type="button"
+      aria-expanded="false"
+      aria-controls="techPanel"
+    >
+      <span class="tech-more-open">Tech stack lengkap</span>
+      <span class="tech-more-close">Tutup</span>
+      <svg class="i" aria-hidden="true">
+        <use href="#plus" />
+      </svg>
+    </button>
+    <div class="tech-panel" id="techPanel" aria-hidden="true" inert>
+      <div class="tech-panel-inner">
+        <div class="tech-panel-head">
+          <span class="tech-panel-label" id="techPanelLabel">
+            My Tools
+          </span>
+        </div>
+        <ul class="tech-panel-grid" aria-labelledby="techPanelLabel">
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            JavaScript
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            PHP
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            Python
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            Laravel
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            React
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            Vite
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            Bootstrap
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            Tailwind
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/astro/default.svg"
+              alt=""
+              loading="lazy"
+            />
+            Astro
+          </li>
+        </ul>
+        <div class="tech-divider" aria-hidden="true"></div>
+        <div class="tech-panel-head">
+          <span class="tech-panel-label" id="techPanelLabel2">
+            Non Coding
+          </span>
+        </div>
+        <ul class="tech-panel-grid" aria-labelledby="techPanelLabel2">
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            GitHub
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/canva/canva-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            Canva
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg"
+              alt=""
+              loading="lazy"
+            />
+            Figma
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons/icons/file_type_word.svg"
+              alt=""
+              loading="lazy"
+            />
+            Word
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons/icons/file_type_excel.svg"
+              alt=""
+              loading="lazy"
+            />
+            Excel
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons/icons/file_type_powerpoint.svg"
+              alt=""
+              loading="lazy"
+            />
+            PowerPoint
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://api.iconify.design/logos/microsoft-power-bi.svg"
+              alt=""
+              loading="lazy"
+              onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 fill=%27%2367655d%27%3E%3Cpath d=%27M2 8h3v6H2zM6.5 2h3v12h-3zM11 5h3v9h-3z%27/%3E%3C/svg%3E'"
+            />
+            Power BI
+          </li>
+          <li class="tech-item">
+            <img
+              src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/after-effects/default.svg"
+              alt=""
+              loading="lazy"
+            />
+            Adobe After Effects
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi rv">
+    <article class="kpi-card">
+      <span class="kpi-ico">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+      </span>
+      <span class="kpi-num">{totalProyek}</span>
+      <span class="kpi-label">Project</span>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-ico">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="9" r="5" />
+          <path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5L15 13.5" />
+        </svg>
+      </span>
+      <span class="kpi-num">0</span>
+      <span class="kpi-label">Sertif</span>
+    </article>
+    <article class="kpi-card">
+      <span class="kpi-ico">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14" />
+        </svg>
+      </span>
+      <span class="kpi-num">
+        3<small>thn</small>
+      </span>
+      <span class="kpi-label">Coding Experience</span>
+    </article>
+  </div>
+</section>
+
+<script>
+  // Tech Marquee
+  (function () {
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const elRaw = document.getElementById("techMarquee");
+    if (!elRaw) return;
+    const el = elRaw as HTMLElement;
+
+    const items = [
+      {
+        name: "JavaScript",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+      },
+      {
+        name: "PHP",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
+      },
+      {
+        name: "Python",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+      },
+      {
+        name: "Laravel",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg",
+      },
+      {
+        name: "React",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+      },
+      {
+        name: "Vite",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg",
+      },
+      {
+        name: "Bootstrap",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+      },
+      {
+        name: "Tailwind",
+        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+      },
+    ];
+
+    let html = "";
+    for (let i = 0; i < 3; i++) {
+      items.forEach(function (it) {
+        html +=
+          '<span class="tech-pill" title="' +
+          it.name +
+          '"><img src="' +
+          it.icon +
+          '" alt="' +
+          it.name +
+          '" loading="lazy"></span>';
+      });
+    }
+    el.innerHTML = html;
+
+    if (reduce) return;
+    const viewportRaw = document.getElementById("techViewport");
+    const speed = 0.4;
+    let pos = 0;
+    let half = 0;
+    let paused = false;
+    let rafId = 0;
+
+    function measure() {
+      half = el.scrollWidth / 2 || 0;
+    }
+    function frame() {
+      if (!paused) {
+        pos -= speed;
+        if (half > 0) pos = (((pos % half) + half) % half) - half;
+      }
+      el.style.transform = "translate3d(" + pos.toFixed(1) + "px,0,0)";
+      rafId = requestAnimationFrame(frame);
+    }
+    function start() {
+      if (!rafId) rafId = requestAnimationFrame(frame);
+    }
+    function stop() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    }
+
+    if (viewportRaw) {
+      const viewport = viewportRaw as HTMLElement;
+      viewport.addEventListener("mouseenter", function () {
+        paused = true;
+      });
+      viewport.addEventListener("mouseleave", function () {
+        paused = false;
+      });
+    }
+
+    measure();
+    window.addEventListener("load", measure);
+    window.addEventListener("resize", measure);
+    if (document.fonts && document.fonts.ready)
+      document.fonts.ready.then(measure);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else start();
+    });
+    start();
+  })();
+
+  // Tech Stack Panel Toggle
+  (function () {
+    const btnRaw = document.getElementById("techMore");
+    const panelRaw = document.getElementById("techPanel");
+    if (!btnRaw || !panelRaw) return;
+    const btn = btnRaw as HTMLElement;
+    const panel = panelRaw as HTMLElement;
+
+    function openPanel() {
+      panel.classList.add("open");
+      panel.removeAttribute("inert");
+      panel.setAttribute("aria-hidden", "false");
+      btn.setAttribute("aria-expanded", "true");
+    }
+    function closePanel() {
+      panel.classList.remove("open");
+      panel.setAttribute("inert", "");
+      panel.setAttribute("aria-hidden", "true");
+      btn.setAttribute("aria-expanded", "false");
+      if (panel.contains(document.activeElement)) {
+        try {
+          btn.focus({ preventScroll: true });
+        } catch (e) {}
+      }
+    }
+    btn.addEventListener("click", function () {
+      if (panel.classList.contains("open")) closePanel();
+      else openPanel();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && panel.classList.contains("open")) closePanel();
+    });
+  })();
+
+  // Foto profil: bayangan tipis bereaksi terhadap scroll (--sp)
+  (function () {
+    const wrapRaw = document.querySelector(".float-photo-wrap");
+    if (!wrapRaw) return;
+    const wrap = wrapRaw as HTMLElement;
+    let tick = false;
+    function upd() {
+      tick = false;
+      const r = wrap.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const d = Math.abs(r.top + r.height / 2 - vh / 2) / (vh * 0.62);
+      let p = Math.max(0, Math.min(1, 1 - d));
+      p = p * p * (3 - 2 * p);
+      wrap.style.setProperty("--sp", p.toFixed(3));
+    }
+    function req() {
+      if (!tick) {
+        tick = true;
+        requestAnimationFrame(upd);
+      }
+    }
+    window.addEventListener("scroll", req, { passive: true });
+    window.addEventListener("resize", req);
+    upd();
+  })();
+</script>

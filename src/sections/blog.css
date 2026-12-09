@@ -1,0 +1,492 @@
+/* ==========================================================================
+   BLOG — Notes & Writing
+   ========================================================================== */
+html.fx #blog {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  align-content: center;
+  transform: none;
+}
+.blog {
+  display: grid;
+  align-content: center;
+  padding-top: clamp(40px, 6vw, 80px);
+  padding-bottom: clamp(48px, 7vw, 96px);
+}
+
+.bl-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #ffffff 0%, #f1efe8 100%);
+  aspect-ratio: 16 / 10;
+}
+.bl-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bl-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(28, 28, 26, 0.1);
+  pointer-events: none;
+}
+.bl-cover[data-k="web"]::before {
+  background:
+    repeating-linear-gradient(0deg, rgba(28, 28, 26, 0.09) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(28, 28, 26, 0.09) 0 1px, transparent 1px 22px);
+  -webkit-mask-image: linear-gradient(135deg, #000 10%, transparent 85%);
+  mask-image: linear-gradient(135deg, #000 10%, transparent 85%);
+}
+.bl-cover[data-k="data"]::before {
+  background: radial-gradient(rgba(28, 28, 26, 0.42) 1.2px, transparent 1.6px) 0 0 / 16px 16px;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 80%);
+  mask-image: linear-gradient(200deg, #000 0%, transparent 80%);
+}
+.bl-cover[data-k="career"]::before {
+  background: repeating-radial-gradient(circle at 85% 110%, transparent 0 14px, rgba(28, 28, 26, 0.13) 14px 15px);
+}
+.bl-tag {
+  position: absolute;
+  z-index: 1;
+  left: 14px;
+  top: 14px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 400 11px/1 var(--font-mono);
+  color: var(--ink);
+}
+.bl-idx {
+  position: absolute;
+  z-index: 1;
+  right: 16px;
+  bottom: 6px;
+  font: 200 clamp(56px, 7vw, 96px)/1 var(--font-display);
+  letter-spacing: -0.06em;
+  color: rgba(28, 28, 26, 0.13);
+}
+
+.bl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0 0 12px;
+  font: 400 12px/1.4 var(--font-mono);
+  color: var(--muted);
+}
+.bl-meta i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+
+/* ==========================================================================
+   ARTIKEL 01 (FEATURED)
+   ========================================================================== */
+.article-detail .ba-cover:has(img) {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  background: #ffffff;
+}
+.article-detail .ba-cover:has(img) img {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block;
+}
+.bl-feat {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.bl-feat .bl-cover {
+  aspect-ratio: 4 / 3;
+}
+.bl-feat h3 {
+  margin: 0 0 14px;
+  font: 600 clamp(26px, 3.2vw, 40px)/1.15 var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.bl-feat p {
+  margin: 0 0 22px;
+  max-width: 46ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.bl-by {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.bl-by b {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--bg);
+  font: 500 12px var(--font-mono);
+}
+.bl-by span small {
+  display: block;
+  font: 400 12px var(--font-mono);
+  color: var(--muted);
+}
+
+.bl-feat h3 a {
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bl-feat:hover h3 a {
+  background-size: 100% 1px;
+}
+.bl-feat a.bl-stretch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.bl-feat:hover .bl-cover::before {
+  transform: scale(1.06);
+}
+.bl-feat:hover .pd-link svg.i {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   DAFTAR ARTIKEL KE BAWAH (02, 03, dst.)
+   ========================================================================== */
+.bl-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1080px;
+  margin: clamp(36px, 5vw, 56px) auto 0;
+  border-top: 1px solid var(--line);
+}
+
+.bl-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  align-items: center;
+  padding: clamp(22px, 3vw, 30px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.bl-row[hidden] {
+  display: none;
+}
+
+.bl-row.is-revealing {
+  animation: blRowReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes blRowReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bl-row .bl-cover {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+}
+
+.bl-row .bl-tag {
+  left: 10px;
+  top: 10px;
+  padding: 4px 8px;
+  font-size: 10px;
+}
+
+.bl-row .bl-idx {
+  right: 12px;
+  bottom: 4px;
+  font-size: clamp(40px, 4.5vw, 58px);
+}
+
+.bl-row-body {
+  min-width: 0;
+}
+
+.bl-row h3 {
+  margin: 0 0 8px;
+  font: 600 clamp(20px, 2.2vw, 26px)/1.22 var(--font-display);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.bl-row h3 a {
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bl-row:hover h3 a {
+  background-size: 100% 1px;
+}
+
+.bl-row h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.bl-row p {
+  margin: 0 0 14px;
+  max-width: 62ch;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.bl-row:hover .bl-cover::before {
+  transform: scale(1.06);
+}
+
+.bl-row:hover .pd-link svg.i {
+  transform: translateX(4px);
+}
+
+/* ==========================================================================
+   TOMBOL SHOW MORE (Tactile Swiss Editorial)
+   ========================================================================== */
+.bl-more-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 1080px;
+  margin: clamp(28px, 4vw, 40px) auto 0;
+}
+
+.bl-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px 10px 20px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.bl-more-btn:hover {
+  border-color: var(--ink);
+  background: #f3f1ea;
+}
+
+.bl-more-btn:active {
+  transform: scale(0.97);
+}
+
+.bl-more-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #f3f1ea;
+  border: 1px solid var(--line);
+  font: 500 11px/1 var(--font-mono);
+  color: var(--muted);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.bl-more-btn:hover .bl-more-count,
+.bl-more-btn.is-expanded .bl-more-count {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.bl-more-icon {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bl-more-btn.is-expanded .bl-more-icon {
+  transform: rotate(180deg);
+}
+/* Pembungkus card */
+.bl-cover {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Foto memenuhi seluruh area card */
+.bl-cover img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Sembunyikan pola kotak/titik bawaan saat foto cover dipakai */
+.bl-cover:has(img)::before {
+  display: none;
+}
+
+.bl-feat:hover .bl-cover img,
+.bl-row:hover .bl-cover img {
+  transform: scale(1.04);
+}
+
+
+/* ==========================================================================
+   ARTIKEL DETAIL — Responsif Gambar di Desktop & Mobile
+   ========================================================================== */
+.ba-content {
+  min-width: 0;
+}
+
+.ba-content img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 24px 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+/* ==========================================================================
+   COVER PADA DETAIL ARTIKEL 
+   ========================================================================== */
+.ba-cover:has(img) {
+  aspect-ratio: auto;
+  height: auto;
+  max-height: none;
+  background: #ffffff;
+}
+
+.ba-cover:has(img) img {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+@media (max-width: 900px) {
+  .bl-feat {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .bl-feat .bl-cover {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 700px) {
+  .bl-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .bl-row .bl-cover {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .bl-feat .bl-cover {
+    aspect-ratio: 2 / 1;
+    border-radius: 12px;
+  }
+  .bl-feat .bl-idx {
+    font-size: 52px;
+    right: 12px;
+  }
+  .bl-feat h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .bl-feat p {
+    font-size: 14.5px;
+    margin-bottom: 16px;
+  }
+  .bl-feat .bl-by {
+    margin-bottom: 16px;
+  }
+  .blog {
+    padding-bottom: 40px;
+  }
+  .ba-content img {
+    margin: 18px 0;
+    border-radius: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-cover::before,
+  .bl-more-icon {
+    transition: none;
+  }
+  .bl-row.is-revealing {
+    animation: none;
+  }
+}

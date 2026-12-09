@@ -1,0 +1,193 @@
+---
+import "./contact.css";
+---
+
+<section class="contact rv" id="kontak" aria-labelledby="kontak-title">
+  <canvas class="cwind" id="windContact" aria-hidden="true"></canvas>
+  <div>
+    <h2 id="kontak-title">Let&rsquo;s chat</h2>
+    <p>
+      Interested in collaborating or just saying hello? Feel free to send us a
+      message and let&rsquo;s discuss it.
+    </p>
+    <ul class="clist">
+      <li>
+        <a href="https://www.linkedin.com/in/brrzn/" target="_blank">
+          <span class="ci" data-logo="linkedin" aria-hidden="true">
+            <svg class="i">
+              <use href="#linkedin" />
+            </svg>
+          </span>
+          <span>
+            <small>LinkedIn</small>
+            <b class="todo">brrzn</b>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://github.com/barrzn" target="_blank">
+          <span class="ci" data-logo="github" aria-hidden="true">
+            <svg class="i">
+              <use href="#github" />
+            </svg>
+          </span>
+          <span>
+            <small>GitHub</small>
+            <b class="todo">barrzn</b>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.instagram.com/abyan.14" target="_blank">
+          <span class="ci" data-logo="instagram" aria-hidden="true">
+            <svg class="i">
+              <use href="#instagram" />
+            </svg>
+          </span>
+          <span>
+            <small>Instagram</small>
+            <b class="todo">abyan.14</b>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a
+          href="https://open.spotify.com/user/op52gapz5w8ucpq9n9cfer69l?si=ea5d13ac315e4712"
+          target="_blank"
+        >
+          <span class="ci" data-logo="spotify" aria-hidden="true">
+            <img
+              src="https://api.iconify.design/tabler/brand-spotify.svg?color=%231DB954"
+              alt=""
+              width="20"
+              height="20"
+              onerror="this.nextElementSibling.style.display = ''; this.remove()"
+            />
+            <svg class="i" aria-hidden="true" style="display: none">
+              <use href="#file" />
+            </svg>
+          </span>
+          <span>
+            <small>Spotify</small>
+            <b class="todo">bbrrzz</b>
+          </span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <form class="cf" id="cf" novalidate>
+    <h3>Send message</h3>
+    <label class="fld">
+      <span>Name</span>
+      <input
+        name="nama"
+        required
+        autocomplete="name"
+        placeholder="Your name"
+        aria-required="true"
+      />
+    </label>
+    <label class="fld">
+      <span>Email</span>
+      <input
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="you@example.com"
+        aria-required="true"
+      />
+    </label>
+    <label class="fld">
+      <span>Message</span>
+      <textarea
+        name="pesan"
+        required
+        placeholder="Tell me about your needs"
+        aria-required="true"
+      ></textarea>
+    </label>
+    <button class="btn-o" type="submit">
+      <span>Send</span>
+      <b aria-hidden="true">
+        <svg class="i">
+          <use href="#send" />
+        </svg>
+      </b>
+    </button>
+    <p class="note" id="note" role="status" aria-live="polite">
+      I&rsquo;ll reply to your email.
+    </p>
+  </form>
+</section>
+
+<script>
+  // Contact form — kirim langsung ke email via Google Apps Script
+  (function () {
+    // URL Web App yang sama dengan AnonMessage.astro
+    const ENDPOINT =
+      "https://script.google.com/macros/s/AKfycbzOJ56zfyiJSSsM4jfcdPqujdnqYrZcdutVwJHkPhdlR-MzAGDYd9qKjK4Wkc_SLXEL9w/exec";
+    const form = document.getElementById("cf");
+    const note = document.getElementById("note");
+    if (!(form instanceof HTMLFormElement) || !note) return;
+
+    const btn = form.querySelector('button[type="submit"]');
+    const defaultNote = note.textContent;
+    const openedAt = Date.now();
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        const firstInvalid = form.querySelector(":invalid");
+        if (firstInvalid instanceof HTMLElement) {
+          try {
+            firstInvalid.focus();
+          } catch (err) {}
+        }
+        note.textContent = "Please fill in all fields correctly.";
+        return;
+      }
+
+      // Kiriman < 3 detik setelah halaman dibuka = kemungkinan bot
+      if (Date.now() - openedAt < 3000) {
+        form.reset();
+        note.textContent = "Message sent! I'll get back to you soon.";
+        return;
+      }
+
+      const data = new FormData(form);
+      if (btn instanceof HTMLButtonElement) btn.disabled = true;
+      note.textContent = "Sending...";
+
+      try {
+        // text/plain menghindari CORS preflight ke Apps Script
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            type: "contact",
+            nama: String(data.get("nama") || "").trim(),
+            email: String(data.get("email") || "").trim(),
+            pesan: String(data.get("pesan") || "").trim(),
+          }),
+        });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || "failed");
+        form.reset();
+        note.textContent = "Message sent! I'll get back to you soon.";
+        setTimeout(() => (note.textContent = defaultNote), 8000);
+      } catch (err) {
+        const code = err instanceof Error ? err.message : "";
+        note.textContent =
+          code === "email"
+            ? "Please use a valid email address."
+            : code === "busy" || code === "quota"
+              ? "Too many messages right now, please try again later."
+              : "Failed to send. Please try again later.";
+      } finally {
+        if (btn instanceof HTMLButtonElement) btn.disabled = false;
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,340 @@
+---
+import "../styles/tokens.css";
+import "../styles/base.css";
+
+import Hero from "../sections/Hero.astro";
+import About from "../sections/About.astro";
+import Projects from "../sections/Projects.astro";
+import Blog from "../sections/Blog.astro";
+import Contact from "../sections/Contact.astro";
+import AnonMessage from "../sections/AnonMessage.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Abyan Barirozan – Web Developer & Data Analyst",
+  description = "Portofolio fresh graduate Informatika: web development dan analisis data.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#faf9f5" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@200;300;600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+
+      const navEntry = performance.getEntriesByType("navigation")[0];
+      const isReload = navEntry
+        ? navEntry.type === "reload"
+        : performance.navigation && performance.navigation.type === 1;
+
+      if (isReload) {
+        try {
+          const savedY = sessionStorage.getItem("portfolio-reload-scroll");
+          if (savedY !== null && Number(savedY) > 0) {
+            window.__reloadScrollY = Number(savedY);
+            document.documentElement.classList.add("has-hash");
+          }
+        } catch (e) {}
+        if (/^#(tentang|proyek|blog|kontak)$/.test(location.hash)) {
+          document.documentElement.classList.add("has-hash");
+        }
+      } else {
+        try {
+          sessionStorage.removeItem("portfolio-reload-scroll");
+        } catch (e) {}
+        if (/^#(tentang|proyek|blog|kontak)$/.test(location.hash)) {
+          document.documentElement.classList.add("has-hash");
+        }
+      }
+
+      function saveScrollPos() {
+        try {
+          sessionStorage.setItem("portfolio-reload-scroll", String(window.scrollY));
+        } catch (e) {}
+      }
+
+      window.addEventListener("pagehide", saveScrollPos);
+      window.addEventListener("beforeunload", saveScrollPos);
+    </script>
+  </head>
+  <body>
+    <!-- SVG SPRITE -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#FFDC80" />
+        <stop offset="28%" stop-color="#FCAF45" />
+        <stop offset="55%" stop-color="#E1306C" />
+        <stop offset="78%" stop-color="#C13584" />
+        <stop offset="100%" stop-color="#5851DB" />
+      </linearGradient>
+      <symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8" /><path d="M5 10v10h5v-6h4v6h5V10" /></symbol>
+      <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></symbol>
+      <symbol id="work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3" /><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18" /></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 8l9 6 9-6" /></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+      <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></symbol>
+      <symbol id="linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-1.5 1-2 2.2-2S16 12 16 13.5V16" /></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></symbol>
+      <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h6" /></symbol>
+      <symbol id="instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="0.8" fill="currentColor" stroke="none" /></symbol>
+      <symbol id="send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" /></symbol>
+      <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" /></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></symbol>
+    </svg>
+
+    <div class="prog" id="prog" aria-hidden="true"></div>
+
+    <!-- HERO -->
+    <Hero />
+
+    <!-- TIRAI UTAMA (.sheet) -->
+    <div class="sheet" id="sheet">
+      <div class="page" id="page">
+        <div class="pair" id="pair">
+          <!-- ABOUT (#tentang) -->
+          <About />
+
+          <!-- PEMBUNGKUS TIRAI .t2 UNTUK PROJECTS (#proyek) -->
+          <div class="t2" id="t2">
+            <Projects />
+
+            <!-- PEMBUNGKUS TIRAI .t3 UNTUK BLOG (#blog) -->
+            <div class="t3" id="t3">
+              <Blog />
+            </div>
+          </div>
+        </div>
+
+        <!-- TRANSISI ZOOM MENUJU KONTAK -->
+        <div class="zz" aria-hidden="true">
+          <div class="zz-stage">
+            <div class="zz-lab">~/contact</div>
+            <div class="zz-word">Contact</div>
+          </div>
+        </div>
+
+        <!-- CONTACT (#kontak) -->
+        <Contact />
+        <AnonMessage />
+
+        <!-- FOOTER -->
+        <footer class="foot">
+          <div class="big" aria-hidden="true">See You!</div>
+          <div class="row">
+            <span>© <span id="y">{new Date().getFullYear()}</span> brrzn</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- FLOATING SECTION NAVIGATION -->
+    <nav id="floating-nav" class="floating-nav" aria-label="Navigasi Section">
+      <a href="#home" class="floating-nav__item" data-nav-target="home" aria-label="Home">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+          <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        </svg>
+        <span class="floating-nav__tooltip">Home</span>
+      </a>
+
+      <a href="#tentang" class="floating-nav__item" data-nav-target="tentang" aria-label="Tentang">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span class="floating-nav__tooltip">About</span>
+      </a>
+
+      <a href="#proyek" class="floating-nav__item" data-nav-target="proyek" aria-label="Proyek">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+        </svg>
+        <span class="floating-nav__tooltip">Projects</span>
+      </a>
+
+      <a href="#blog" class="floating-nav__item" data-nav-target="blog" aria-label="Blog">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 7v14" />
+          <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+        </svg>
+        <span class="floating-nav__tooltip">Blog</span>
+      </a>
+
+      <a href="#kontak" class="floating-nav__item" data-nav-target="kontak" aria-label="Kontak">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        <span class="floating-nav__tooltip">Contact</span>
+      </a>
+    </nav>
+
+    <script>
+      import "../scripts/wind-hero.js";
+      import "../scripts/wind-contact.js";
+      import "../scripts/transitions.js";
+    </script>
+
+    <script>
+      let navController: AbortController | undefined;
+
+      function getStaticOffsetTop(el: HTMLElement): number {
+        let top = 0;
+        let curr: HTMLElement | null = el;
+        while (curr) {
+          top += curr.offsetTop;
+          curr = curr.offsetParent as HTMLElement | null;
+        }
+        return top;
+      }
+
+      function initFloatingNav() {
+        if (navController) navController.abort();
+        navController = new AbortController();
+        const { signal } = navController;
+
+        const nav = document.getElementById("floating-nav");
+        const tentangEl = document.getElementById("tentang");
+        const sheetEl = document.getElementById("sheet");
+        const t2El = document.getElementById("t2");
+        const t3El = document.getElementById("t3");
+        if (!nav || !tentangEl) return;
+
+        const sectionIds = ["home", "tentang", "proyek", "blog", "kontak"];
+        const sections = sectionIds
+          .map((id) => document.getElementById(id))
+          .filter((el): el is HTMLElement => el !== null);
+        const navItems = Array.from(
+          nav.querySelectorAll<HTMLAnchorElement>(".floating-nav__item")
+        );
+
+        let ticking = false;
+
+        const syncUrlHash = (id: string) => {
+          if (document.documentElement.classList.contains("has-hash")) return;
+          const nextHash = id === "home" ? "" : `#${id}`;
+          if (location.hash !== nextHash) {
+            history.replaceState(
+              null,
+              "",
+              nextHash || location.pathname + location.search
+            );
+          }
+        };
+
+        const updateNavState = () => {
+          const triggerPoint = window.innerHeight * 0.55;
+          const tentangTop = tentangEl.getBoundingClientRect().top;
+
+          if (tentangTop <= triggerPoint) {
+            nav.classList.add("is-visible");
+          } else {
+            nav.classList.remove("is-visible");
+          }
+
+          let currentId = sectionIds[0];
+          const viewportMarker = window.innerHeight * 0.45;
+
+          for (const sec of sections) {
+            if (sec.getBoundingClientRect().top <= viewportMarker) {
+              currentId = sec.id;
+            }
+          }
+
+          if (
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 24
+          ) {
+            currentId = sections[sections.length - 1]?.id || currentId;
+          }
+
+          navItems.forEach((item) => {
+            const isMatch = item.dataset.navTarget === currentId;
+            item.classList.toggle("is-active", isMatch);
+            if (isMatch) {
+              item.setAttribute("aria-current", "page");
+            } else {
+              item.removeAttribute("aria-current");
+            }
+          });
+
+          syncUrlHash(currentId);
+          ticking = false;
+        };
+
+        const onScroll = () => {
+          if (!ticking) {
+            window.requestAnimationFrame(updateNavState);
+            ticking = true;
+          }
+        };
+
+        navItems.forEach((item) => {
+          item.addEventListener(
+            "click",
+            (e) => {
+              const targetId = item.dataset.navTarget;
+              const targetEl = targetId ? document.getElementById(targetId) : null;
+              if (!targetId || !targetEl) return;
+
+              e.preventDefault();
+              document.documentElement.classList.remove("has-hash");
+              syncUrlHash(targetId);
+
+              const lenisInstance = (
+                window as Window & {
+                  lenis?: { scrollTo?: (target: number | HTMLElement) => void };
+                }
+              ).lenis;
+
+              let targetY = 0;
+              if (targetId === "home") {
+                targetY = 0;
+              } else if (targetId === "tentang") {
+                targetY = getStaticOffsetTop(sheetEl || targetEl);
+              } else if (targetId === "proyek") {
+                targetY = getStaticOffsetTop(t2El || targetEl);
+              } else if (targetId === "blog") {
+                targetY = getStaticOffsetTop(t3El || targetEl);
+              } else {
+                targetY = getStaticOffsetTop(targetEl);
+              }
+
+              if (lenisInstance && typeof lenisInstance.scrollTo === "function") {
+                lenisInstance.scrollTo(targetY);
+              } else {
+                window.scrollTo({ top: targetY, behavior: "smooth" });
+              }
+            },
+            { signal }
+          );
+        });
+
+        window.addEventListener("scroll", onScroll, { passive: true, signal });
+        window.addEventListener("resize", onScroll, { passive: true, signal });
+        updateNavState();
+      }
+
+      document.addEventListener("DOMContentLoaded", initFloatingNav);
+      document.addEventListener("astro:page-load", initFloatingNav);
+    </script>
+  </body>
+</html>

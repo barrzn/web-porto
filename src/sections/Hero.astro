@@ -1,0 +1,138 @@
+---
+import "./hero.css";
+---
+
+<header class="kp" id="home">
+  <div class="kp-bg" id="kpBg" aria-hidden="true">
+    <canvas id="wind"></canvas>
+  </div>
+  <div class="kp-cn l" aria-hidden="true">
+    brrzn
+  </div>
+  <div class="kp-cn r">
+    WIB<b id="clk">--:--:--</b>
+  </div>
+
+  <div class="kp-ctr" id="kpCtr">
+    <div class="kp-lab">let's connect</div>
+    <h1>
+      <span class="kp-name">Welcome!</span>
+      <span class="kp-role">
+        to my porto
+        <svg viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            pathLength="1"
+            stroke-width="1"
+            stroke-opacity=".28"
+            d="M0 7H400"
+          />
+          <g class="kp-run">
+            <path class="kp-core" d="M0 7H70" stroke-width="1.4" />
+          </g>
+        </svg>
+      </span>
+    </h1>
+    <p class="kp-sub">Fresh Graduate Informatics</p>
+    <div class="kp-cur">
+      <span>:</span>
+      <span>
+        <span id="type">data enthusiast</span>
+        <i aria-hidden="true"></i>
+      </span>
+    </div>
+    <div class="kp-ic">
+      <a
+        href="https://github.com/barrzn"
+        data-l="github"
+        data-logo="github"
+        aria-label="GitHub"
+      >
+        <svg class="i" aria-hidden="true">
+          <use href="#github" />
+        </svg>
+      </a>
+      <a
+        href="https://www.linkedin.com/in/brrzn/"
+        data-l="linkedin"
+        data-logo="linkedin"
+        aria-label="LinkedIn"
+      >
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" />
+        </svg>
+      </a>
+      <a
+        href="https://www.instagram.com/abyan.14"
+        data-l="instagram"
+        data-logo="instagram"
+        aria-label="Instagram"
+      >
+        <svg class="i" aria-hidden="true">
+          <use href="#instagram" />
+        </svg>
+      </a>
+    </div>
+    <div class="kp-cta">
+      <a class="kp-lnk" href="#anonim">
+         <span data-tip="Anonim Chat">-o_o-</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="kp-sc" aria-hidden="true">
+    <span>scroll</span>
+    <i></i>
+  </div>
+</header>
+
+<script>
+  // Typewriter
+  (function () {
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    const words = ["data enthusiast", "junior web developer"];
+    const t = document.getElementById("type");
+    if (!t || reduce) return;
+    let wi = 0;
+    let ci = words[0].length;
+    let del = true;
+    function tick() {
+      const w = words[wi];
+      ci += del ? -1 : 1;
+      if (t) t.textContent = w.slice(0, ci);
+      let wait = del ? 28 : 60;
+      if (!del && ci === w.length) {
+        del = true;
+        wait = 2000;
+      } else if (del && ci === 0) {
+        del = false;
+        wi = (wi + 1) % words.length;
+        wait = 300;
+      }
+      setTimeout(tick, wait);
+    }
+    setTimeout(
+      tick,
+      document.documentElement.classList.contains("gx") ? 4100 : 2000,
+    );
+  })();
+
+  // Live WIB Clock
+  (function () {
+    const clk = document.getElementById("clk");
+    if (!clk) return;
+    const fm = new Intl.DateTimeFormat("id-ID", {
+      timeZone: "Asia/Jakarta",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    function tick() {
+      if (clk) clk.textContent = fm.format(new Date()).replace(/\./g, ":");
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>

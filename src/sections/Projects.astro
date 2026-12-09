@@ -1,0 +1,157 @@
+---
+import { getCollection } from "astro:content";
+import "./projects.css";
+
+const allProjects = await getCollection("projects");
+const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="proyek" aria-labelledby="proyek-title">
+  <div class="ps-head rv">
+    <h2 class="ps-title" id="proyek-title">Show My Project</h2>
+    <p class="ps-sub">a collection of web and data projects.</p>
+  </div>
+
+  <div class="ptabs" id="ptabs" role="group" aria-label="Kategori proyek">
+    <button type="button" data-cat="web" aria-pressed="true" aria-controls="proj">Web</button>
+    <button type="button" data-cat="data" aria-pressed="false" aria-controls="proj">Data &amp; ML</button>
+  </div>
+
+  <div class="proj rv" id="proj">
+    {projects.map((project) => (
+      <article class="p" data-cat={project.data.category}>
+        <div class="shot">
+          <div class="shot-in">
+            {project.data.image ? (
+              <img src={project.data.image} alt={`Screenshot ${project.data.title}`} loading="lazy" />
+            ) : (
+              <span>Screenshot {project.data.title}</span>
+            )}
+          </div>
+        </div>
+        <div class="pb">
+          <h3>{project.data.title}</h3>
+          <p>{project.data.desc}</p>
+          <ul class="tags">
+            {project.data.tags.map((tag) => (
+              <li>{tag}</li>
+            ))}
+          </ul>
+          <div class="pb-actions">
+            <a class="pd-link" href={`/proyek/${project.slug}`}>
+              Lihat detail <svg class="i" aria-hidden="true"><use href="#arrow" /></svg>
+            </a>
+            <div class="pl">
+              {project.data.demo && (
+                <a href={project.data.demo} target={project.data.demo !== "#" ? "_blank" : undefined} rel={project.data.demo !== "#" ? "noopener noreferrer" : undefined}>
+                  <svg class="i" aria-hidden="true"><use href="#ext" /></svg>Demo
+                </a>
+              )}
+              {project.data.repo && (
+                <a href={project.data.repo} target={project.data.repo !== "#" ? "_blank" : undefined} rel={project.data.repo !== "#" ? "noopener noreferrer" : undefined}>
+                  <svg class="i" aria-hidden="true"><use href="#github" /></svg>Repository
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="more" id="moreWrap">
+    <button class="btn-o" id="more" type="button" aria-expanded="false" aria-controls="proj">
+      <span class="lbl-more">Show More</span>
+      <span class="lbl-less" style="font-weight: bold;">Less</span>
+      <b aria-hidden="true"><svg class="i i-down"><use href="#arrow" /></svg></b>
+    </button>
+  </div>
+</section>
+
+<script>
+  // Deklarasi tipe untuk properti custom di window
+  declare global {
+    interface Window {
+      __portfolioState?: { expandedProjects: boolean };
+      __portfolioScrollToSection?: (id: string, offset?: number) => void;
+    }
+  }
+
+  // Filter Kategori Proyek + Show More
+  (function () {
+    const gridRaw = document.getElementById("proj");
+    const moreRaw = document.getElementById("more");
+    const wrapRaw = document.getElementById("moreWrap");
+    const tabsRaw = document.getElementById("ptabs");
+    if (!gridRaw || !moreRaw || !wrapRaw || !tabsRaw) return;
+
+    const grid = gridRaw as HTMLElement;
+    const more = moreRaw as HTMLElement;
+    const wrap = wrapRaw as HTMLElement;
+    const tabs = tabsRaw as HTMLElement;
+
+    const cards = Array.prototype.slice.call(
+      grid.querySelectorAll(".p"),
+    ) as HTMLElement[];
+    const buttons = Array.prototype.slice.call(
+      tabs.querySelectorAll("button"),
+    ) as HTMLElement[];
+    const STEP = 4;
+    let limit = STEP;
+    let cat = "web";
+    const state = (window.__portfolioState = window.__portfolioState || {
+      expandedProjects: false,
+    });
+
+    function render() {
+      let n = 0;
+      cards.forEach(function (c) {
+        const match = c.getAttribute("data-cat") === cat;
+        (c as HTMLElement & { hidden: boolean }).hidden = !match || n >= limit;
+        c.classList.toggle("off", match && n % 2 === 1);
+        if (match) n++;
+      });
+      (wrap as HTMLElement & { hidden: boolean }).hidden = n <= STEP;
+      const expanded = (state.expandedProjects = limit >= n);
+      more.setAttribute("aria-expanded", expanded ? "true" : "false");
+      more.setAttribute("aria-label", expanded ? "Less" : "Show More");
+      tabs.setAttribute("data-active", cat);
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-cat") === cat ? "true" : "false");
+      });
+    }
+
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.getAttribute("data-cat") === cat) return;
+        cat = b.getAttribute("data-cat") || "web";
+        limit = STEP;
+        render();
+        cards.forEach(function (c) {
+          if ((c as HTMLElement & { hidden: boolean }).hidden) return;
+          c.classList.add("show", "settled", "in");
+          if (c.animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            c.animate(
+              [
+                { opacity: 0, translate: "0 24px" },
+                { opacity: 1, translate: "0 0" },
+              ],
+              { duration: 550, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+            );
+          }
+        });
+      });
+    });
+
+    more.addEventListener("click", function () {
+      const collapse = state.expandedProjects;
+      limit = collapse ? STEP : limit + STEP;
+      render();
+      if (collapse && window.__portfolioScrollToSection) {
+        window.__portfolioScrollToSection("proyek", 24);
+      }
+    });
+
+    render();
+  })();
+</script>

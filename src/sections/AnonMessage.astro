@@ -1,0 +1,331 @@
+---
+import "./anon.css";
+---
+
+<section class="anon rv" id="anonim" aria-labelledby="anonim-title">
+  <form class="ac" id="ngl" novalidate>
+    <div class="ac-head">
+      <div>
+        <h3 id="anonim-title">Anon Message</h3>
+        <p>Say anything</p>
+      </div>
+      <span style="font-weight: 200; color: gray;">secret</span>
+    </div>
+
+    <div class="ac-row">
+      <label class="fld ac-name">
+        <span>Name <em>optional</em></span>
+        <input
+          id="ngl-name"
+          name="name"
+          maxlength="30"
+          autocomplete="off"
+          placeholder="Anonymous"
+        />
+      </label>
+
+      <label class="fld ac-msg">
+        <span>Message <em id="ngl-count">0/500</em></span>
+        <textarea
+          id="ngl-msg"
+          name="message"
+          rows="1"
+          maxlength="500"
+          required
+          aria-required="true"
+          placeholder="Ask me anything..."
+        ></textarea>
+      </label>
+
+      <div class="ac-chips" id="ngl-chips" aria-label="Message ideas">
+        <button type="button" class="ac-dice" data-random aria-label="Random question" title="Random question">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="4" />
+            <circle cx="8.5" cy="8.5" r="1" fill="currentColor" />
+            <circle cx="15.5" cy="15.5" r="1" fill="currentColor" />
+            <circle cx="12" cy="12" r="1" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+
+      <button class="btn-o" type="submit" id="ngl-send">
+        <span>Send</span>
+        <b aria-hidden="true">
+          <svg class="i"><use href="#send" /></svg>
+        </b>
+      </button>
+
+      <p class="note" id="ngl-note" role="status" aria-live="polite">
+        No login, no tracking.
+      </p>
+
+      <!-- Honeypot anti-bot -->
+      <input class="ac-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    </div>
+
+
+    <div class="qa">
+      <div class="qa-head">
+        <h4>Answered <small id="qa-total"></small></h4>
+        <div class="qa-nav">
+          <button type="button" id="qa-prev" aria-label="Previous" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+          </button>
+          <button type="button" id="qa-next" aria-label="Next">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="qa-list" id="qa-list" aria-live="polite" tabindex="0">
+        <li class="qa-skel" aria-hidden="true"></li>
+        <li class="qa-skel" aria-hidden="true"></li>
+        <li class="qa-skel" aria-hidden="true"></li>
+        <li class="qa-skel" aria-hidden="true"></li>
+      </ul>
+    </div>
+  </form>
+</section>
+
+<script>
+  interface QaItem {
+    n?: string;
+    at: string;
+    q: string;
+    a: string;
+  }
+
+  // Anonymous message (NGL-style) — backend: Google Apps Script
+  (function () {
+    // Ganti dengan URL Web App Google Apps Script (Deploy > Web app)
+    const ENDPOINT = "https://script.google.com/macros/s/AKfycbzOJ56zfyiJSSsM4jfcdPqujdnqYrZcdutVwJHkPhdlR-MzAGDYd9qKjK4Wkc_SLXEL9w/exec";
+    const MAX = 500;
+    const COOLDOWN_MS = 60_000;
+    const PROMPTS = [
+      "Lagi sibuk apa nih akhir-akhir ini?",
+      "Kesan pertama liat web ini gimana?",
+      "Rekomen lagu yang lagi di-repeat dong",
+      "Tim kopi atau tim teh?",
+      "Makanan favorit kamu apa?",
+      "Weekend biasanya ngapain aja?",
+      "Rekomen film atau series dong",
+      "Hal kecil yang bikin kamu happy?",
+      "Tim bangun pagi atau tim begadang?",
+      "Spot nongkrong favorit di mana?",
+      "Pengen banget liburan ke mana?",
+      "Hobi baru yang lagi ditekunin?",
+      "Lagu yang selalu bikin semangat?",
+      "Mie instan favorit varian apa?",
+      "Kalau lagi gabut biasanya ngapain?",
+      "Ada rekomen buku yang seru?",
+      "Pencapaian kecil bulan ini apa?",
+      "Hal random yang lagi kamu suka?",
+      "Quote favorit kamu apa?",
+      "Lagi main game apa sekarang?",
+      "Satu kata buat tahun ini?",
+      "Tips biar tetap produktif dong",
+      "Kalau bisa punya skill instan, mau apa?",
+      "Lagi pengen belajar hal baru apa?",
+      "Apan yaa?",
+    ];
+    const CHIP_COUNT = 3;
+
+    const form = document.getElementById("ngl");
+    const nameEl = document.getElementById("ngl-name");
+    const ta = document.getElementById("ngl-msg");
+    const hp = form?.querySelector(".ac-hp");
+    const count = document.getElementById("ngl-count");
+    const note = document.getElementById("ngl-note");
+    const send = document.getElementById("ngl-send");
+    const chips = document.getElementById("ngl-chips");
+    const list = document.getElementById("qa-list");
+    const total = document.getElementById("qa-total");
+    const prev = document.getElementById("qa-prev");
+    const next = document.getElementById("qa-next");
+    if (
+      !(form instanceof HTMLFormElement) ||
+      !(ta instanceof HTMLTextAreaElement) ||
+      !(nameEl instanceof HTMLInputElement) ||
+      !note || !list
+    ) return;
+
+    const openedAt = Date.now();
+    const defaultNote = note.textContent;
+
+    // Textarea tumbuh mengikuti isi, mulai dari 1 baris (setinggi input)
+    const grow = () => {
+      ta.style.height = "auto";
+      ta.style.height = Math.min(ta.scrollHeight + 2, 220) + "px";
+      ta.classList.toggle("is-multi", ta.scrollHeight > 60);
+    };
+    const updateCount = () => {
+      if (count) {
+        count.textContent = ta.value.length + "/" + MAX;
+        count.classList.toggle("is-max", ta.value.length >= MAX);
+      }
+      grow();
+    };
+    ta.addEventListener("input", updateCount);
+    // Enter = kirim, Shift+Enter = baris baru
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        form.requestSubmit();
+      }
+    });
+
+    // Saran pesan: 4 chip acak dari PROMPTS tiap halaman dibuka
+    const shuffled = [...PROMPTS].sort(() => Math.random() - 0.5);
+    for (const text of shuffled.slice(0, CHIP_COUNT)) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      chips?.append(b);
+    }
+    let lastPrompt = -1;
+    chips?.addEventListener("click", (e) => {
+      const btn = e.target instanceof Element ? e.target.closest("button") : null;
+      if (!btn) return;
+      if (btn.hasAttribute("data-random")) {
+        let i: number;
+        do i = Math.floor(Math.random() * PROMPTS.length);
+        while (i === lastPrompt && PROMPTS.length > 1);
+        lastPrompt = i;
+        ta.value = PROMPTS[i];
+      } else {
+        ta.value = (btn.textContent || "").trim();
+      }
+      updateCount();
+      ta.focus();
+      ta.setSelectionRange(ta.value.length, ta.value.length);
+    });
+
+    const getLast = () => {
+      try { return Number(localStorage.getItem("ngl_last") || 0); } catch { return 0; }
+    };
+    const setLast = () => {
+      try { localStorage.setItem("ngl_last", String(Date.now())); } catch {}
+    };
+    const done = (text: string) => {
+      form.reset();
+      updateCount();
+      note.textContent = text;
+    };
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = ta.value.trim();
+      const name = nameEl.value.trim();
+      if (!message) {
+        note.textContent = "Please write a message first.";
+        ta.focus();
+        return;
+      }
+
+      // Bot: honeypot terisi atau submit terlalu cepat -> pura-pura sukses
+      if ((hp instanceof HTMLInputElement && hp.value) || Date.now() - openedAt < 2500) {
+        done("Sent!");
+        return;
+      }
+
+      const wait = COOLDOWN_MS - (Date.now() - getLast());
+      if (wait > 0) {
+        note.textContent = "Wait " + Math.ceil(wait / 1000) + "s before sending again.";
+        return;
+      }
+
+      if (send instanceof HTMLButtonElement) send.disabled = true;
+      note.textContent = "Sending...";
+      try {
+        // text/plain menghindari CORS preflight ke Apps Script
+        const res = await fetch(ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name, message }),
+        });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || "failed");
+        setLast();
+        done("Sent! Thanks" + (name ? ", " + name : "") + ". Check Answered later.");
+        form.classList.remove("is-sent");
+        void form.offsetWidth;
+        form.classList.add("is-sent");
+        setTimeout(() => (note.textContent = defaultNote), 6000);
+      } catch (err) {
+        note.textContent =
+          err instanceof Error && err.message === "busy"
+            ? "Too busy right now, try again shortly."
+            : "Failed to send. Try again later.";
+      } finally {
+        if (send instanceof HTMLButtonElement) send.disabled = false;
+      }
+    });
+
+    // ---------- Answered (strip horizontal) ----------
+    const ago = (iso: string) => {
+      const s = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
+      const steps: [number, string][] = [
+        [31536000, "y"],
+        [2592000, "mo"],
+        [604800, "w"],
+        [86400, "d"],
+        [3600, "h"],
+        [60, "m"],
+      ];
+      for (const [sec, u] of steps) if (s >= sec) return Math.floor(s / sec) + u + " ago";
+      return "just now";
+    };
+
+    const el = (tag: string, cls?: string, text?: string | null) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text; // textContent = aman dari XSS
+      return n;
+    };
+
+    const syncNav = () => {
+      const atEnd = list.scrollLeft >= list.scrollWidth - list.clientWidth - 2;
+      list.classList.toggle("at-end", atEnd);
+      if (prev instanceof HTMLButtonElement) prev.disabled = list.scrollLeft <= 2;
+      if (next instanceof HTMLButtonElement) next.disabled = atEnd;
+    };
+    const step = (dir: number) => {
+      const item = list.querySelector("li");
+      const w = item ? item.getBoundingClientRect().width + 14 : 300;
+      list.scrollBy({ left: dir * w, behavior: "smooth" });
+    };
+    prev?.addEventListener("click", () => step(-1));
+    next?.addEventListener("click", () => step(1));
+    list.addEventListener("scroll", syncNav, { passive: true });
+    window.addEventListener("resize", syncNav);
+
+    const render = (items: QaItem[]) => {
+      list.replaceChildren();
+      if (total) total.textContent = items.length ? "(" + items.length + ")" : "";
+      if (!items.length) {
+        list.append(el("li", "qa-empty", "No answers yet. Be the first to ask."));
+      } else {
+        for (const it of items) {
+          const who = (it.n || "").trim() || "anonymous";
+          const li = el("li", "qa-item");
+          const top = el("div", "qa-top");
+          top.append(
+            el("span", "qa-av", who.charAt(0).toUpperCase()),
+            el("span", "qa-who", who),
+            el("span", "qa-time", ago(it.at)),
+          );
+          li.append(top, el("p", "qa-q", it.q), el("p", "qa-a", it.a));
+          list.append(li);
+        }
+      }
+      syncNav();
+    };
+
+    fetch(ENDPOINT)
+      .then((r) => r.json())
+      .then((d) => render(Array.isArray(d.items) ? d.items : []))
+      .catch(() => {
+        list.replaceChildren(el("li", "qa-empty", "Answers could not be loaded."));
+        syncNav();
+      });
+  })();
+</script>

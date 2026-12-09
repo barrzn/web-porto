@@ -1,0 +1,66 @@
+/* ==========================================================================
+   DESIGN TOKENS — Ubah warna, font, radius, dan bayangan di sini
+   ========================================================================== */
+:root {
+  /* Warna Utama */
+  --bg: #faf9f5;
+  --ink: #1c1c1a;
+  --muted: #67655d;
+  --line: #d9d6cb;
+  --card: #ffffff;
+  --accent: #1c1c1a;
+  --accent2: #1c1c1a;
+  --accent-soft: rgba(28, 28, 26, 0.121);
+  --accent-mid: rgba(28, 28, 26, 0.285);
+  --on-accent: #faf9f5;
+  --deep: #e8e6dd;
+  --mid: #67655d;
+
+  /* Palet Sekunder & Gradien */
+  --c1: #1c1c1a;
+  --c2: #1c1c1a;
+  --c3: #1c1c1a;
+  --c4: rgba(28, 28, 26, 0.72);
+  --grad: linear-gradient(#1c1c1a, #1c1c1a);
+  --g1: var(--grad);
+  --g2: var(--grad);
+  --g3: var(--grad);
+  --g4: linear-gradient(135deg, #1c1c1a 0%, #8d8a80 100%);
+  --gs1: linear-gradient(135deg, rgba(28, 28, 26, 0.135), rgba(28, 28, 26, 0.084));
+  --gs2: linear-gradient(135deg, rgba(28, 28, 26, 0.1), rgba(28, 28, 26, 0.045));
+  --gs3: linear-gradient(135deg, rgba(28, 28, 26, 0.09), rgba(28, 28, 26, 0.04));
+  --gs4: linear-gradient(135deg, rgba(28, 28, 26, 0.121), rgba(28, 28, 26, 0.075));
+  --grad-soft: var(--gs1);
+
+  /* Border, Kaca & Bayangan */
+  --edge: linear-gradient(#d9d6cb, #d9d6cb);
+  --glass: 0 0 0 0 transparent;
+  --glow: 0 0 0 0 transparent;
+  --shadow: 0 18px 40px -24px rgba(60, 55, 40, 0.28);
+
+  /* Tipografi */
+  --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit", "Inter Tight", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radius */
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --radius-sheet: 48px;
+
+  /* Konstanta Golden Ratio (phi = 1.618) */
+  --phi: 1.618;
+  --phi-1: 0.618;
+  --phi-2: 0.382;
+  --phi-3: 0.236;
+  --sp-xs: 0.618rem;
+  --sp-sm: 1rem;
+  --sp-md: 1.618rem;
+  --sp-lg: 2.618rem;
+  --sp-xl: 4.236rem;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

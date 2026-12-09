@@ -1,0 +1,1149 @@
+---
+import { getCollection } from "astro:content";
+import "../../styles/tokens.css";
+import "../../styles/base.css";
+import "../../sections/blog.css";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf9f5" id="themeMeta" />
+    <title>{post.data.title} – brrzn</title>
+    <meta name="description" content={post.data.lead || post.data.summary} />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={`${post.data.title} – brrzn`} />
+    <meta
+      property="og:description"
+      content={post.data.lead || post.data.summary}
+    />
+    {post.data.cover && <meta property="og:image" content={post.data.cover} />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem("blog-read-theme");
+          if (saved === "dark") {
+            document.documentElement.setAttribute("data-read-theme", "dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="loaded blog-reader-page">
+    <!-- SVG SPRITE -->
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <symbol id="back" viewBox="0 0 24 24">
+        <path d="M19 12H5M11 6l-6 6 6 6" />
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="ext" viewBox="0 0 24 24">
+        <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5" />
+      </symbol>
+    </svg>
+
+    <div class="ba-read" id="baRead" aria-hidden="true"></div>
+
+    <main class="project-detail article-detail">
+      <div class="pd-hero">
+        <div class="ba-topbar">
+          <a class="pd-back" href="/#blog" id="baBack">
+            <svg class="i" aria-hidden="true">
+              <use href="#back" />
+            </svg>
+            Back to blog
+          </a>
+
+          <div
+            class="ba-theme-switch"
+            role="group"
+            aria-label="Mode tampilan baca"
+          >
+            <button
+              type="button"
+              data-theme-val="light"
+              class="is-active"
+              title="Mode Kertas"
+            >
+              Kertas
+            </button>
+            <button
+              type="button"
+              data-theme-val="dark"
+              title="Mode Malam Lembut"
+            >
+              Malam
+            </button>
+          </div>
+        </div>
+
+        <div class="ba-meta">
+          <span>{post.data.category}</span>
+          <i></i>
+          <time>{post.data.date}</time>
+          <i></i>
+          <span>{post.data.time}</span>
+        </div>
+        <h1 class="pd-title" id="baTitle" tabindex="-1">
+          {post.data.title}
+        </h1>
+        <p class="pd-lead">{post.data.lead || post.data.summary}</p>
+        <div class="bl-by">
+          <b aria-hidden="true">B</b>
+          <span>
+            brrzn
+            <small>Web developer &amp; data enthusiast</small>
+          </span>
+        </div>
+      </div>
+
+      <div
+        class="bl-cover ba-cover"
+        data-k={post.data.category.toLowerCase()}
+        aria-hidden={post.data.cover ? undefined : "true"}
+      >
+        {post.data.cover && (
+          <img src={post.data.cover} alt={post.data.title} loading="eager" />
+        )}
+        <span class="bl-tag">{post.data.category}</span>
+        {!post.data.cover && <span class="bl-idx">01</span>}
+      </div>
+
+      <div class="ba-layout">
+        <aside class="ba-sidebar">
+          <nav class="ba-toc" aria-label="On this page">
+            <span class="pd-label">On this page</span>
+            <ol id="baToc"></ol>
+          </nav>
+        </aside>
+
+        <article class="ba-content" id="baBody">
+          <Content />
+        </article>
+      </div>
+
+      <div class="ba-foot">
+        <ul class="tags pd-tags">
+          {post.data.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+        <div class="pd-actions">
+          <button type="button" class="pd-cta pd-cta-ghost" id="baCopy">
+            <span>Copy link</span>
+            <svg class="i" aria-hidden="true">
+              <use href="#ext" />
+            </svg>
+          </button>
+          <a class="pd-cta" href="/#blog">
+            Back to blog{" "}
+            <svg class="i" aria-hidden="true">
+              <use href="#arrow" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- MODAL LIGHTBOX GAMBAR -->
+    <div
+      class="ba-lightbox"
+      id="baLightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Pratinjau gambar"
+      hidden
+    >
+      <div class="ba-lb-backdrop" id="baLbBackdrop"></div>
+      <button
+        type="button"
+        class="ba-lb-close"
+        id="baLbClose"
+        aria-label="Tutup gambar"
+      >
+        &times;
+      </button>
+      <div class="ba-lb-stage" id="baLbStage">
+        <div class="ba-lb-box">
+          <img id="baLbImg" src="" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <style is:global>
+      /* =========================================================
+             VARIABEL TEMA BACA (KERTAS / MALAM)
+             ========================================================= */
+      :root {
+        --reader-canvas: #faf9f5;
+        --reader-dot: rgba(24, 24, 22, 0.055);
+        --reader-paper: #ffffff;
+        --reader-toc-bg: rgba(255, 255, 255, 0.92);
+        --reader-border: rgba(24, 24, 22, 0.085);
+        --reader-ink: #181816;
+        --reader-body: #2e2e2b;
+        --reader-muted: #686862;
+        --reader-accent: #181816;
+        --reader-accent-soft: rgba(24, 24, 22, 0.06);
+        --reader-code-bg: #f6f6f3;
+        --reader-quote-bg: #f9f9f7;
+        --reader-shadow:
+          0 12px 34px -16px rgba(24, 24, 22, 0.07),
+          0 2px 6px -1px rgba(24, 24, 22, 0.03);
+      }
+
+      html[data-read-theme="dark"] {
+        --reader-canvas: #121210;
+        --reader-dot: rgba(255, 255, 255, 0.05);
+        --reader-paper: #1b1b18;
+        --reader-toc-bg: rgba(27, 27, 24, 0.9);
+        --reader-border: rgba(255, 255, 255, 0.09);
+        --reader-ink: #eeede7;
+        --reader-body: #cccac1;
+        --reader-muted: #918f86;
+        --reader-accent: #e8e6df;
+        --reader-accent-soft: rgba(255, 255, 255, 0.08);
+        --reader-code-bg: #24231f;
+        --reader-quote-bg: #21201c;
+        --reader-shadow: 0 18px 46px -16px rgba(0, 0, 0, 0.5);
+      }
+
+      /* =========================================================
+             CANVAS & WADAH UTAMA
+             ========================================================= */
+      body.blog-reader-page {
+        background-color: var(--reader-canvas);
+        background-image: radial-gradient(
+          var(--reader-dot) 1px,
+          transparent 1px
+        );
+        background-size: 22px 22px;
+        color: var(--reader-ink);
+        transition:
+          background-color 0.25s ease,
+          color 0.25s ease;
+      }
+
+      .blog-reader-page .ba-read {
+        background: var(--reader-accent);
+        height: 3px;
+        z-index: 60;
+      }
+
+      .blog-reader-page .article-detail {
+        width: min(1180px, 100%);
+        max-width: 1180px;
+        margin: 0 auto;
+        padding-bottom: 84px;
+      }
+
+      /* =========================================================
+             TOPBAR & TOMBOL MODE BACA
+             ========================================================= */
+      .ba-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 22px;
+      }
+
+      .blog-reader-page .pd-back {
+        background: var(--reader-paper);
+        border: 1px solid var(--reader-border);
+        color: var(--reader-ink);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+      }
+
+      .ba-theme-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--reader-paper);
+        border: 1px solid var(--reader-border);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+      }
+
+      .ba-theme-switch button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--reader-muted);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        font-weight: 500;
+        padding: 5px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .ba-theme-switch button:hover {
+        color: var(--reader-ink);
+      }
+
+      .ba-theme-switch button.is-active {
+        background: var(--reader-ink);
+        color: var(--reader-paper);
+      }
+
+      /* =========================================================
+             HERO: JUDUL & LEAD
+             ========================================================= */
+      .blog-reader-page .pd-hero {
+        max-width: 100%;
+      }
+
+      .blog-reader-page .ba-meta {
+        color: var(--reader-muted);
+      }
+
+      .blog-reader-page .ba-meta span:first-child {
+        color: var(--reader-ink);
+        font-weight: 600;
+      }
+
+      .blog-reader-page .pd-title {
+        font-family: "Plus Jakarta Sans", "Outfit", sans-serif;
+        font-size: clamp(1.75rem, 3vw, 2.4rem);
+        font-weight: 700;
+        line-height: 1.24;
+        letter-spacing: -0.025em;
+        color: var(--reader-ink);
+        max-width: 34ch;
+        margin-top: 10px;
+        margin-bottom: 12px;
+      }
+
+      .blog-reader-page .pd-lead {
+        font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+        line-height: 1.65;
+        color: var(--reader-muted);
+        max-width: 74ch;
+        margin-bottom: 18px;
+      }
+
+      .blog-reader-page .bl-by small {
+        color: var(--reader-muted);
+      }
+
+      .blog-reader-page .bl-by span {
+        color: var(--reader-ink);
+      }
+
+      .blog-reader-page .ba-cover {
+        width: 100%;
+        max-width: 950px;
+        height: 510px;
+        aspect-ratio: auto;
+        margin: 22px auto 0;
+        border-radius: 12px;
+        border: 0.8px solid var(--reader-border);
+        background: var(--reader-paper);
+        box-shadow: var(--reader-shadow);
+        overflow: hidden;
+      }
+      .blog-reader-page .ba-cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* =========================================================
+             LAYOUT 2 KOLOM: SIDEBAR TOC + KARTU ARTIKEL PUTIH POLOS
+             ========================================================= */
+      .blog-reader-page .ba-layout {
+        display: grid;
+        grid-template-columns: 225px minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+        width: 100%;
+        margin-top: 28px;
+      }
+
+      .ba-sidebar {
+        position: sticky;
+        top: 26px;
+      }
+
+      .blog-reader-page .ba-toc {
+        position: static;
+        background: var(--reader-toc-bg);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--reader-border);
+        border-radius: 16px;
+        padding: 18px 16px;
+        box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.04);
+      }
+
+      .blog-reader-page .ba-toc .pd-label {
+        display: block;
+        color: var(--reader-muted);
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--reader-border);
+      }
+
+      .blog-reader-page .ba-toc ol {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .blog-reader-page .ba-toc button {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        border-left: 2px solid transparent;
+        padding: 6px 10px;
+        border-radius: 0 8px 8px 0;
+        color: var(--reader-muted);
+        font-size: 12.5px;
+        line-height: 1.45;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .blog-reader-page .ba-toc button:hover {
+        color: var(--reader-ink);
+        background: var(--reader-accent-soft);
+      }
+
+      .blog-reader-page .ba-toc button.on {
+        color: var(--reader-ink);
+        font-weight: 600;
+        border-left-color: var(--reader-ink);
+        background: var(--reader-accent-soft);
+      }
+
+      /* =========================================================
+             KARTU ISI ARTIKEL (PUTIH POLOS & LEBAR PENUH KE KANAN)
+             ========================================================= */
+      .blog-reader-page .ba-content {
+        width: 100%;
+        max-width: none;
+        background: var(--reader-paper);
+        border: 1px solid var(--reader-border);
+        border-radius: 15px;
+        padding: clamp(26px, 4vw, 48px);
+        box-shadow: var(--reader-shadow);
+        color: var(--reader-body);
+        transition:
+          background-color 0.25s ease,
+          border-color 0.25s ease;
+      }
+
+      .blog-reader-page .ba-content > * {
+        max-width: 100%;
+      }
+
+      .blog-reader-page .ba-content h2 {
+        color: var(--reader-ink);
+        font-family: "Plus Jakarta Sans", "Outfit", sans-serif;
+        font-size: clamp(1.25rem, 1.9vw, 1.5rem);
+        font-weight: 700;
+        line-height: 1.32;
+        letter-spacing: -0.015em;
+        margin: 2.1em 0 0.7em;
+        padding-top: 1.05em;
+        border-top: 1px solid var(--reader-border);
+        scroll-margin-top: 26px;
+      }
+
+      .blog-reader-page .ba-content h2:first-child {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .blog-reader-page .ba-content h3 {
+        color: var(--reader-ink);
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin: 1.5em 0 0.5em;
+      }
+
+      .blog-reader-page .ba-content p {
+        font-size: 16px;
+        line-height: 1.85;
+        color: var(--reader-body);
+        margin: 0 0 1.2em;
+        text-align: justify;
+      }
+
+      .blog-reader-page .ba-content a {
+        color: var(--reader-ink);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .blog-reader-page .ba-content strong {
+        color: var(--reader-ink);
+        font-weight: 600;
+      }
+
+      .blog-reader-page .ba-content ul,
+      .blog-reader-page .ba-content ol {
+        margin: 0.4em 0 1.3em 1.35em;
+        padding: 0;
+        font-size: 16px;
+        line-height: 1.85;
+        color: var(--reader-body);
+      }
+
+      .blog-reader-page .ba-content li {
+        margin-bottom: 0.45em;
+        padding-left: 0.25em;
+      }
+
+      .blog-reader-page .ba-content blockquote {
+        margin: 1.4em 0;
+        padding: 14px 20px;
+        border-left: 3px solid var(--reader-ink);
+        background: var(--reader-quote-bg);
+        border-radius: 0 12px 12px 0;
+        color: var(--reader-ink);
+        font-style: italic;
+      }
+
+      .blog-reader-page .ba-content blockquote p:last-child {
+        margin-bottom: 0;
+      }
+
+      .blog-reader-page .ba-content code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.87em;
+        background: var(--reader-code-bg);
+        color: var(--reader-ink);
+        padding: 2px 6px;
+        border-radius: 6px;
+        border: 1px solid var(--reader-border);
+      }
+
+      .blog-reader-page .ba-content pre {
+        background: var(--reader-code-bg);
+        border: 1px solid var(--reader-border);
+        border-radius: 14px;
+        padding: 16px 18px;
+        overflow-x: auto;
+        margin: 1.35em 0;
+        line-height: 1.6;
+      }
+
+      .blog-reader-page .ba-content pre code {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+
+      .blog-reader-page .ba-content img {
+        width: 100% !important;
+        max-width: 460px !important;
+        height: 260px !important;
+        object-fit: contain !important;
+        background: #ffffff !important;
+        padding: 12px !important;
+        border-radius: 14px;
+        border: 1px solid var(--reader-border);
+        margin: 1.5em auto;
+        display: block;
+        cursor: zoom-in;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .blog-reader-page .ba-content img:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.16);
+      }
+
+      /* =========================================================
+             LIGHTBOX / MODAL ZOOM GAMBAR
+             ========================================================= */
+      .ba-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease;
+      }
+
+      .ba-lightbox[hidden] {
+        display: none;
+      }
+
+      .ba-lightbox.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .ba-lb-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(14, 14, 12, 0.84);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      .ba-lb-close {
+        position: fixed;
+        top: max(16px, env(safe-area-inset-top));
+        right: max(16px, env(safe-area-inset-right));
+        z-index: 10001;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(24, 24, 22, 0.85);
+        color: #ffffff;
+        font-size: 24px;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .ba-lb-close:hover {
+        background: #000000;
+        transform: scale(1.06);
+      }
+
+      .ba-lb-stage {
+        position: relative;
+        z-index: 10000;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 56px 20px 28px;
+      }
+
+      .ba-lb-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 100%;
+        margin: auto;
+      }
+
+      .ba-lb-box img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: min(92vw, 1040px);
+        max-height: 82vh;
+        object-fit: contain;
+        background: #ffffff;
+        padding: 14px;
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        cursor: zoom-in;
+        transition: transform 0.22s ease;
+      }
+
+      .ba-lightbox.is-zoomed .ba-lb-stage {
+        align-items: flex-start;
+        justify-content: flex-start;
+      }
+
+      .ba-lightbox.is-zoomed .ba-lb-box img {
+        max-width: none;
+        max-height: none;
+        width: min(1450px, 165vw);
+        cursor: zoom-out;
+      }
+
+      /* =========================================================
+             FOOTER ARTIKEL
+             ========================================================= */
+      .blog-reader-page .ba-foot {
+        width: 100%;
+        margin-top: 28px;
+        padding: 20px 26px;
+        background: var(--reader-paper);
+        border: 1px solid var(--reader-border);
+        border-radius: 18px;
+      }
+
+      .blog-reader-page .pd-tags li {
+        background: var(--reader-code-bg);
+        color: var(--reader-ink);
+        border: 1px solid var(--reader-border);
+      }
+
+      /* =========================================================
+             RESPONSIF MOBILE & TABLET
+             ========================================================= */
+      @media (max-width: 899px) {
+        .blog-reader-page .article-detail {
+          width: 100%;
+          padding: max(16px, env(safe-area-inset-top)) 16px 64px;
+        }
+
+        .ba-topbar {
+          gap: 10px;
+          margin-bottom: 18px;
+        }
+
+        .blog-reader-page .pd-back {
+          padding: 8px 13px;
+          font-size: 12.5px;
+          border-radius: 999px;
+        }
+
+        .ba-theme-switch {
+          padding: 3px;
+        }
+
+        .ba-theme-switch button {
+          font-size: 11px;
+          padding: 5px 11px;
+        }
+
+        .blog-reader-page .ba-meta {
+          font-size: 11.5px;
+          gap: 8px;
+        }
+
+        .blog-reader-page .pd-title {
+          font-size: clamp(1.38rem, 5.8vw, 1.8rem);
+          line-height: 1.28;
+          margin-top: 8px;
+          margin-bottom: 10px;
+        }
+
+        .blog-reader-page .pd-lead {
+          font-size: 0.93rem;
+          line-height: 1.62;
+          margin-bottom: 14px;
+        }
+
+        .blog-reader-page .bl-by {
+          gap: 10px;
+        }
+
+        .blog-reader-page .ba-cover {
+          max-width: 100%;
+          height: 310px;
+          border-radius: 15px;
+          margin-top: 16px;
+        }
+
+        .blog-reader-page .ba-layout {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          margin-top: 18px;
+        }
+
+        .ba-sidebar {
+          position: static;
+        }
+
+        .blog-reader-page .ba-toc {
+          padding: 14px 15px;
+          border-radius: 15px;
+        }
+
+        .blog-reader-page .ba-toc .pd-label {
+          font-size: 11px;
+          margin-bottom: 8px;
+          padding-bottom: 6px;
+        }
+
+        .blog-reader-page .ba-toc ol {
+          gap: 2px;
+        }
+
+        .blog-reader-page .ba-toc button {
+          padding: 6px 9px;
+          font-size: 12px;
+          line-height: 1.4;
+        }
+
+        .blog-reader-page .ba-content {
+          border-radius: 16px;
+          padding: 22px 18px;
+        }
+
+        .blog-reader-page .ba-content h2 {
+          font-size: 1.16rem;
+          line-height: 1.35;
+          margin: 1.65em 0 0.6em;
+          padding-top: 0.9em;
+        }
+
+        .blog-reader-page .ba-content h3 {
+          font-size: 1.02rem;
+          margin: 1.3em 0 0.45em;
+        }
+
+        .blog-reader-page .ba-content img {
+          max-width: 100% !important;
+          height: 205px !important;
+          object-fit: contain !important;
+          background: #ffffff !important;
+          padding: 8px !important;
+          border-radius: 12px;
+          margin: 1.25em auto;
+        }
+
+        .blog-reader-page .ba-content p {
+          font-size: 15px;
+          line-height: 1.78;
+          text-align: justify;
+          hyphens: auto;
+          margin-bottom: 1.08em;
+        }
+
+        .blog-reader-page .ba-content ul,
+        .blog-reader-page .ba-content ol {
+          font-size: 15px;
+          line-height: 1.76;
+          text-align: justify;
+          margin: 0.35em 0 1.15em 1.15em;
+        }
+
+        .blog-reader-page .ba-content li {
+          margin-bottom: 0.42em;
+        }
+
+        .blog-reader-page .ba-content blockquote {
+          margin: 1.2em 0;
+          padding: 12px 15px;
+          font-size: 14.5px;
+        }
+
+        .blog-reader-page .ba-content pre {
+          padding: 12px 14px;
+          font-size: 13px;
+          border-radius: 12px;
+          margin: 1.2em 0;
+        }
+
+        .blog-reader-page .ba-foot {
+          margin-top: 20px;
+          padding: 16px 18px;
+          border-radius: 15px;
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          gap: 14px;
+        }
+
+        .blog-reader-page .pd-tags {
+          gap: 6px;
+        }
+
+        .blog-reader-page .pd-tags li {
+          font-size: 11.5px;
+          padding: 4px 10px;
+        }
+
+        .blog-reader-page .pd-actions {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+          width: 100%;
+        }
+
+        .blog-reader-page .pd-actions .pd-cta {
+          width: 100%;
+          justify-content: center;
+          padding: 10px 12px;
+          font-size: 12.5px;
+        }
+
+        .ba-lb-stage {
+          padding: 54px 12px 24px;
+        }
+
+        .ba-lb-box img {
+          max-width: 94vw;
+          max-height: 78vh;
+          padding: 8px;
+          border-radius: 10px;
+        }
+
+        .ba-lightbox.is-zoomed .ba-lb-box img {
+          width: 185vw;
+        }
+      }
+    </style>
+
+    <script>
+      (function () {
+        const reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const bodyEl = document.getElementById("baBody");
+        const tocEl = document.getElementById("baToc");
+        const readBar = document.getElementById("baRead");
+        const copyBtn = document.getElementById("baCopy");
+        const themeMeta = document.getElementById("themeMeta");
+        const themeBtns = document.querySelectorAll(".ba-theme-switch button");
+
+        /* Pengaturan Mode Baca (Kertas / Malam) */
+        const metaColors: Record<string, string> = {
+          light: "#faf9f5",
+          dark: "#121210",
+        };
+
+        function applyReadTheme(mode: string) {
+          if (mode === "dark") {
+            document.documentElement.setAttribute("data-read-theme", "dark");
+          } else {
+            document.documentElement.removeAttribute("data-read-theme");
+            mode = "light";
+          }
+
+          if (themeMeta) {
+            themeMeta.setAttribute("content", metaColors[mode] || "#faf9f5");
+          }
+
+          themeBtns.forEach(function (btn: Element) {
+            const val = btn.getAttribute("data-theme-val");
+            btn.classList.toggle("is-active", val === mode);
+          });
+
+          try {
+            localStorage.setItem("blog-read-theme", mode);
+          } catch (e) {}
+        }
+
+        const initialMode =
+          document.documentElement.getAttribute("data-read-theme") === "dark"
+            ? "dark"
+            : "light";
+        applyReadTheme(initialMode);
+
+        themeBtns.forEach(function (btn: Element) {
+          btn.addEventListener("click", function () {
+            const mode = btn.getAttribute("data-theme-val") || "light";
+            applyReadTheme(mode);
+          });
+        });
+
+        /* Lightbox / Pratinjau Gambar di Isi Blog */
+        const lightbox = document.getElementById("baLightbox");
+        const lbBackdrop = document.getElementById("baLbBackdrop");
+        const lbClose = document.getElementById("baLbClose");
+        const lbStage = document.getElementById("baLbStage");
+        const lbImg = document.getElementById(
+          "baLbImg",
+        ) as HTMLImageElement | null;
+
+        function openLightbox(src: string, alt: string) {
+          if (!lightbox || !lbImg) return;
+          lbImg.src = src;
+          lbImg.alt = alt;
+          lightbox.classList.remove("is-zoomed");
+          lightbox.hidden = false;
+          document.body.style.overflow = "hidden";
+          requestAnimationFrame(function () {
+            lightbox.classList.add("is-open");
+          });
+        }
+
+        function closeLightbox() {
+          if (!lightbox || lightbox.hidden) return;
+          lightbox.classList.remove("is-open", "is-zoomed");
+          document.body.style.overflow = "";
+          setTimeout(function () {
+            if (!lightbox.classList.contains("is-open")) {
+              lightbox.hidden = true;
+              if (lbImg) lbImg.src = "";
+            }
+          }, 200);
+        }
+
+        if (bodyEl) {
+          bodyEl.querySelectorAll("img").forEach(function (
+            img: HTMLImageElement,
+          ) {
+            img.setAttribute("tabindex", "0");
+            img.setAttribute("role", "button");
+            img.setAttribute(
+              "aria-label",
+              img.alt
+                ? "Perbesar gambar: " + img.alt
+                : "Perbesar gambar artikel",
+            );
+
+            img.addEventListener("click", function () {
+              const src = img.currentSrc || img.src;
+              if (src) openLightbox(src, img.alt || "");
+            });
+
+            img.addEventListener("keydown", function (e: KeyboardEvent) {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                const src = img.currentSrc || img.src;
+                if (src) openLightbox(src, img.alt || "");
+              }
+            });
+          });
+        }
+
+        if (lbImg && lightbox) {
+          lbImg.addEventListener("click", function (e: MouseEvent) {
+            e.stopPropagation();
+            lightbox.classList.toggle("is-zoomed");
+          });
+        }
+
+        if (lbClose) lbClose.addEventListener("click", closeLightbox);
+        if (lbBackdrop) lbBackdrop.addEventListener("click", closeLightbox);
+        if (lbStage) {
+          lbStage.addEventListener("click", function (e: MouseEvent) {
+            if (e.target === lbStage) closeLightbox();
+          });
+        }
+
+        /* Daftar Isi Otomatis (On This Page) */
+        const heads: HTMLHeadingElement[] = [];
+        if (bodyEl && tocEl) {
+          bodyEl.querySelectorAll("h2").forEach(function (
+            h: HTMLHeadingElement,
+            idx: number,
+          ) {
+            if (!h.id) h.id = "bah-" + idx;
+            heads.push(h);
+            const li = document.createElement("li");
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.textContent = h.textContent || "";
+            btn.setAttribute("data-t", h.id);
+            li.appendChild(btn);
+            tocEl.appendChild(li);
+          });
+
+          tocEl.addEventListener("click", function (e: MouseEvent) {
+            const target = e.target;
+            if (!(target instanceof HTMLElement)) return;
+            const btn = target.closest("button[data-t]");
+            if (!btn) return;
+            const id = btn.getAttribute("data-t");
+            const h = id ? document.getElementById(id) : null;
+            if (h)
+              h.scrollIntoView({
+                behavior: reduce ? "auto" : "smooth",
+                block: "start",
+              });
+          });
+        }
+
+        /* Progress Bar & Sorotan TOC saat Scroll */
+        function onScroll() {
+          if (readBar) {
+            const max =
+              document.documentElement.scrollHeight - window.innerHeight;
+            const ratio =
+              max > 0 ? Math.max(0, Math.min(window.scrollY / max, 1)) : 0;
+            readBar.style.transform = "scaleX(" + ratio + ")";
+          }
+          if (tocEl) {
+            let cur: string | null = null;
+            heads.forEach(function (h: HTMLHeadingElement) {
+              if (h.getBoundingClientRect().top < window.innerHeight * 0.3)
+                cur = h.id;
+            });
+            tocEl.querySelectorAll("button").forEach(function (b: Element) {
+              b.classList.toggle("on", b.getAttribute("data-t") === cur);
+            });
+          }
+        }
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        /* Tombol Salin Link */
+        if (copyBtn) {
+          copyBtn.addEventListener("click", function () {
+            const lbl = copyBtn.querySelector("span");
+            const url = window.location.href;
+            function done() {
+              if (lbl) {
+                lbl.textContent = "Copied";
+                setTimeout(function () {
+                  lbl.textContent = "Copy link";
+                }, 1800);
+              }
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(url).then(done, function () {});
+            } else {
+              const ta = document.createElement("textarea");
+              ta.value = url;
+              document.body.appendChild(ta);
+              ta.select();
+              try {
+                document.execCommand("copy");
+                done();
+              } catch (e) {}
+              document.body.removeChild(ta);
+            }
+          });
+        }
+
+        document.addEventListener("keydown", function (e: KeyboardEvent) {
+          if (e.key === "Escape") {
+            if (lightbox && !lightbox.hidden) {
+              closeLightbox();
+              return;
+            }
+            window.location.href = "/#blog";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

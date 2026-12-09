@@ -1,0 +1,857 @@
+/* ==========================================================================
+   PROJECT DETAIL - EDITORIAL SWISS SHOWCASE
+   ========================================================================== */
+
+:root {
+  --pd-bg: #faf9f5;
+  --pd-surface: #f3f1ea;
+  --pd-text: #1a1a1a;
+  --pd-body: #3f3f3c;
+  --pd-muted: #7a7a75;
+  --pd-border: #e4e3dc;
+  --pd-border-strong: #cfcec5;
+  --pd-brand: #1a1a1a;
+}
+
+body {
+  background-color: var(--pd-bg);
+  color: var(--pd-text);
+  font-family: "Inter Tight", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   CUSTOM CURSOR PILL (Desktop Image Hover)
+   ========================================================================== */
+.pd-cursor-pill {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: rgba(26, 26, 26, 0.92);
+  color: #faf9f5;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.9);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.pd-cursor-pill svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pd-cursor-pill.is-visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ==========================================================================
+   LAYOUT UTAMA
+   ========================================================================== */
+.project-detail {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(40px, 5.5vw, 84px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+  align-items: start;
+}
+
+/* ==========================================================================
+   KOLOM KIRI (Informasi Teks & Reading Progress)
+   ========================================================================== */
+.pd-left {
+  position: relative;
+  padding-top: clamp(36px, 5vw, 72px);
+  padding-bottom: 110px;
+}
+
+.pd-progress-track {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  width: 100%;
+  height: 2px;
+  margin-bottom: 24px;
+  background: rgba(26, 26, 26, 0.07);
+  overflow: hidden;
+}
+
+.pd-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--pd-text);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.08s linear;
+}
+
+.pd-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 44px;
+}
+
+.pd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--pd-muted);
+  padding: 8px 16px;
+  background: var(--pd-bg);
+  border: 1px solid var(--pd-border);
+  border-radius: 99px;
+  transition:
+    color 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.pd-back:hover {
+  color: var(--pd-text);
+  border-color: var(--pd-text);
+  background: var(--pd-surface);
+}
+
+.pd-back svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+
+.pd-back:hover svg {
+  transform: translateX(-3px);
+}
+
+.pd-read-indicator {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--pd-muted);
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-border);
+}
+
+.pd-title {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(42px, 5.4vw, 76px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.04;
+  margin: 0 0 20px;
+}
+
+.pd-lead {
+  font-size: clamp(17px, 1.8vw, 21px);
+  color: var(--pd-muted);
+  line-height: 1.55;
+  margin: 0 0 28px;
+  max-width: 58ch;
+}
+
+.pd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0 0 40px 0;
+  margin: 0 0 44px 0;
+  border-bottom: 1px solid var(--pd-border);
+}
+
+.pd-tags li {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pd-text);
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-border);
+  padding: 6px 14px;
+  border-radius: 99px;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pd-tags li:hover {
+  border-color: var(--pd-text);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   SECTIONS / CARDS DI KIRI
+   ========================================================================== */
+.pd-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.pd-card {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--pd-border);
+  transition: border-color 0.3s ease;
+}
+
+.pd-card.is-active .card-header {
+  border-bottom-color: var(--pd-text);
+}
+
+.pd-card-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 99px;
+  border: 1px solid var(--pd-border);
+  background: var(--pd-surface);
+  color: var(--pd-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.pd-card.is-active .pd-card-index {
+  background: var(--pd-text);
+  border-color: var(--pd-text);
+  color: var(--pd-bg);
+}
+
+.pd-card-title {
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(22px, 2.3vw, 27px);
+  font-weight: 450;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--pd-text);
+  letter-spacing: -0.015em;
+}
+
+/* Tipografi Konten */
+.deskripsi-konten p,
+.pd-card p.hasil-konten,
+.pd-card p.peran-konten {
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--pd-body);
+  margin: 0 0 16px 0;
+  text-align: left;
+  text-align: justify;
+}
+
+.deskripsi-konten p:last-child,
+.pd-card p.hasil-konten:last-child,
+.pd-card p.peran-konten:last-child {
+  margin-bottom: 0;
+}
+
+.pd-card p.hasil-konten,
+.pd-card p.peran-konten {
+  white-space: pre-line;
+}
+
+.deskripsi-konten ol,
+.deskripsi-konten ul {
+  margin: 10px 0 16px 20px;
+  padding: 0;
+  color: var(--pd-body);
+  font-size: 15.5px;
+  line-height: 1.78;
+}
+
+.deskripsi-konten li {
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+
+.deskripsi-konten li:last-child {
+  margin-bottom: 0;
+}
+
+.deskripsi-konten strong {
+  color: var(--pd-text);
+  font-weight: 600;
+}
+
+.pd-card.bg-accent .peran-konten {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-border);
+}
+
+/* ==========================================================================
+   KOLOM KANAN (GALERI SHOWCASE & ACTION DOCK DI BAWAH)
+   ========================================================================== */
+.pd-right {
+  position: relative;
+  padding-top: clamp(36px, 5vw, 72px);
+  padding-bottom: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pd-image-frame {
+  padding: 0;
+  background: transparent;
+  border: none;
+  width: 100%;
+}
+
+.pd-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pd-slide {
+  margin: 0;
+  width: 100%;
+  border-radius: 18px;
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-border);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.pd-slide:hover {
+  border-color: var(--pd-border-strong);
+  box-shadow: 0 20px 44px -24px rgba(26, 26, 26, 0.18);
+}
+
+.pd-slide-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  background: #f5f4ee;
+  border-bottom: 1px solid var(--pd-border);
+}
+
+.pd-slide-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pd-slide-dots i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d6d5cc;
+  transition: background-color 0.3s ease;
+}
+
+.pd-slide:hover .pd-slide-dots i:nth-child(1) {
+  background: #e06c65;
+}
+.pd-slide:hover .pd-slide-dots i:nth-child(2) {
+  background: #e5b557;
+}
+.pd-slide:hover .pd-slide-dots i:nth-child(3) {
+  background: #63b267;
+}
+
+.pd-slide-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--pd-muted);
+  letter-spacing: 0.06em;
+}
+
+.pd-slide-media {
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.pd-gallery img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pd-slide:hover .pd-slide-media img {
+  transform: scale(1.018);
+}
+
+.pd-gallery-controls {
+  display: none;
+}
+
+.pd-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 10;
+  background: #efede6;
+  color: var(--pd-muted);
+  border-radius: 16px;
+}
+
+/* Tombol Demo Dock */
+.pd-actions-dock {
+  position: static;
+  margin-top: 4px;
+  padding: 10px;
+  border-radius: 16px;
+  background: var(--pd-surface);
+  border: 1px solid var(--pd-border);
+}
+
+.pd-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.pd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 22px;
+  border-radius: 11px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+  flex: 1;
+}
+
+.pd-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s ease;
+}
+
+.pd-btn-primary {
+  background: var(--pd-brand);
+  color: #ffffff;
+}
+
+.pd-btn-primary:hover {
+  background: #000000;
+}
+
+.pd-btn-primary:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.pd-btn-ghost {
+  background: var(--pd-bg);
+  color: var(--pd-text);
+  border: 1px solid var(--pd-border);
+}
+
+.pd-btn-ghost:hover {
+  border-color: var(--pd-text);
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   LIGHTBOX MODAL PREVIEW
+   ========================================================================== */
+.pd-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px clamp(16px, 4vw, 48px);
+  background: rgba(20, 20, 19, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.pd-lightbox[hidden] {
+  display: none;
+}
+
+.pd-lightbox.is-open {
+  opacity: 1;
+}
+
+.pd-lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #faf9f5;
+}
+
+.pd-lightbox-caption {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(250, 249, 245, 0.78);
+}
+
+.pd-lightbox-close {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  border: 1px solid rgba(250, 249, 245, 0.22);
+  background: rgba(250, 249, 245, 0.06);
+  color: #faf9f5;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.pd-lightbox-close:hover {
+  background: rgba(250, 249, 245, 0.16);
+  border-color: #faf9f5;
+}
+
+.pd-lightbox-close svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.pd-lightbox-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 16px 0;
+}
+
+.pd-lightbox-stage img {
+  max-width: min(1240px, 94vw);
+  max-height: 78vh;
+  width: auto;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+.pd-lightbox-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pd-lightbox-nav .pd-arrow-btn {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 99px;
+  border: 1px solid rgba(250, 249, 245, 0.24);
+  background: rgba(250, 249, 245, 0.08);
+  color: #faf9f5;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.pd-lightbox-nav .pd-arrow-btn:hover {
+  background: rgba(250, 249, 245, 0.18);
+  border-color: #faf9f5;
+}
+
+.pd-lightbox-nav .pd-arrow-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================================
+   INDEPENDENT SCROLL (Hanya di Desktop >= 1025px)
+   ========================================================================== */
+@media (min-width: 1025px) {
+  html,
+  body {
+    overflow: hidden;
+    height: 100vh;
+  }
+
+  .project-detail {
+    height: 100vh;
+  }
+
+  .pd-left {
+    height: 100vh;
+    overflow-y: auto;
+    padding-right: 20px;
+    padding-bottom: 84px;
+    scrollbar-width: none;
+  }
+  .pd-left::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pd-right {
+    height: 100vh;
+    overflow-y: auto;
+    padding-left: 20px;
+    padding-bottom: 84px;
+    scrollbar-width: none;
+  }
+  .pd-right::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE (Mobile & Tablet — Button Demo di Bawah Mengikuti Desktop)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .pd-cursor-pill,
+  .pd-progress-track,
+  .pd-read-indicator,
+  .pd-slide-bar {
+    display: none;
+  }
+
+  .project-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 28px;
+    padding-bottom: 72px;
+  }
+
+  .pd-left,
+  .pd-right {
+    display: contents;
+  }
+
+  /* 1. Tombol Kembali paling atas */
+  .pd-meta-top {
+    order: 1;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 18px;
+  }
+
+  /* 2. Galeri Gambar tepat di atas Nama Proyek */
+  .pd-image-frame {
+    order: 2;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .pd-gallery {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .pd-gallery::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pd-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    background: #f0eee6;
+    border: 1px solid var(--pd-border);
+    scroll-snap-align: center;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pd-slide-media {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+
+  .pd-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: none;
+    border-radius: 0;
+    display: block;
+  }
+
+  /* Bar Kontrol & Tombol Panah <- -> */
+  .pd-gallery-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+  .pd-gallery-counter {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--pd-muted);
+  }
+
+  .pd-gallery-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pd-arrow-btn {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 99px;
+    border: 1px solid var(--pd-border);
+    background: transparent;
+    color: var(--pd-text);
+    cursor: pointer;
+    transition:
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      opacity 0.25s ease,
+      transform 0.2s ease;
+  }
+
+  .pd-arrow-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .pd-arrow-btn:hover:not(:disabled) {
+    border-color: var(--pd-text);
+    background: rgba(0, 0, 0, 0.03);
+  }
+
+  .pd-arrow-btn:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  .pd-arrow-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  /* 3. Judul, Deskripsi Singkat, Tags & Detail Cards di bawah gambar */
+  .pd-title {
+    order: 3;
+    margin-bottom: 14px;
+  }
+
+  .pd-lead {
+    order: 4;
+    margin-bottom: 24px;
+  }
+
+  .pd-tags {
+    order: 5;
+    padding-bottom: 0;
+    border-bottom: none;
+    margin-bottom: 40px;
+  }
+
+  .pd-cards-container {
+    order: 6;
+    gap: 40px;
+  }
+
+  /* 4. Button Demo di bagian bawah mengikuti tampilan desktop */
+  .pd-actions-dock {
+    order: 7;
+    position: static;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .pd-actions {
+    flex-direction: column;
+  }
+}

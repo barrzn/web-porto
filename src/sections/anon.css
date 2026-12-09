@@ -1,0 +1,407 @@
+/* ==========================================================================
+   ANON CARD — Pesan anonim (konsep NGL), di bawah #kontak
+   Gaya card mengikuti .cf (Send message). Token global:
+   --card, --line, --ink, --muted, --shadow, --glass, --glow, --gs1,
+   --font-mono, --radius-pill  +  komponen .fld & .btn-o
+   ========================================================================== */
+
+/* Rapatkan jarak: #kontak punya min-height 100svh (html.fx). */
+html.fx #kontak:has(~ #anonim) {
+  min-height: auto;
+}
+
+.anon {
+  position: relative;
+  isolation: isolate;
+  margin-top: clamp(20px, 3vw, 32px);
+}
+
+/* Card utama — sama dengan .cf */
+.ac {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: clamp(26px, 3.6vw, 48px);
+}
+
+/* ---------- Header ---------- */
+.ac-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 24px;
+}
+.ac-head h3 {
+  font-size: 24px;
+  margin: 0;
+}
+.ac-head p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ac-to {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+}
+.ac-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 7px 14px 7px 11px;
+}
+.ac-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1db954;
+  animation: acPulse 2s infinite;
+}
+@keyframes acPulse {
+  0% { box-shadow: 0 0 0 0 rgba(29, 185, 84, 0.45); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(29, 185, 84, 0); }
+}
+
+/* ---------- Form: Name | Message | Send dalam satu baris ---------- */
+.ac-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 3fr auto;
+  align-items: end;
+  gap: 14px;
+}
+/* .fld dari contact.css dipakai apa adanya; hanya penyesuaian kecil */
+.ac .fld {
+  margin: 0;
+}
+.ac .fld span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-right: 18px;
+}
+.ac .fld em {
+  font-style: normal;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.ac .fld em.is-max {
+  color: #c0392b;
+  opacity: 1;
+}
+.ac .fld input,
+.ac .fld textarea {
+  display: block;
+}
+.ac .fld input {
+  height: 50px;
+}
+/* Textarea 1 baris setinggi input, tumbuh saat diketik */
+.ac .fld textarea {
+  min-height: 0;
+  height: 50px;
+  resize: none;
+  overflow-y: auto;
+  line-height: 1.5;
+  border-radius: var(--radius-pill);
+  transition: border-color 0.2s, box-shadow 0.2s, border-radius 0.25s;
+}
+.ac .fld textarea.is-multi {
+  border-radius: 24px;
+}
+.ac button.btn-o {
+  font: inherit;
+  font-weight: 700;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  border-color: transparent;
+}
+.ac button.btn-o:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Penempatan baris 2: note di bawah Name, saran di bawah Message */
+.ac-row > .ac-name { grid-column: 1; grid-row: 1; }
+.ac-row > .ac-msg { grid-column: 2; grid-row: 1; }
+.ac-row > .btn-o { grid-column: 3; grid-row: 1; }
+.ac-row > .ac-chips { grid-column: 2 / 4; grid-row: 2; }
+.ac-row > .note { grid-column: 1; grid-row: 2; }
+
+/* ---------- Saran pesan ---------- */
+.ac-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -2px;
+}
+.ac-chips button {
+  font: inherit;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+.ac-chips button:hover,
+.ac-chips button:focus-visible {
+  outline: none;
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--card);
+  box-shadow: var(--glow);
+}
+.ac-chips .ac-dice {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #8a6400;
+  background: var(--gs1);
+  border-color: transparent;
+}
+.ac-dice svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.35s;
+}
+.ac-dice:hover svg {
+  transform: rotate(-20deg);
+}
+
+.ac .note {
+  margin: 4px 0 0 18px;
+  font-size: 13.5px;
+  color: var(--muted);
+  min-height: 1.5em;
+}
+.ac-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+.ac.is-sent .ac-row {
+  animation: acPop 0.6s ease;
+}
+@keyframes acPop {
+  40% { transform: scale(0.995); opacity: 0.6; }
+}
+
+/* ---------- Answered ---------- */
+.qa {
+  margin-top: clamp(26px, 3vw, 36px);
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.qa-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.qa-head h4 {
+  font-size: 18px;
+  margin: 0;
+}
+.qa-head h4 small {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-left: 6px;
+}
+.qa-nav {
+  display: flex;
+  gap: 8px;
+}
+.qa-nav button {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: box-shadow 0.3s, opacity 0.3s;
+}
+.qa-nav button:hover:not(:disabled) {
+  box-shadow: var(--glow);
+}
+.qa-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.qa-nav svg {
+  width: 17px;
+  height: 17px;
+}
+
+.qa-list {
+  list-style: none;
+  margin: 0 -6px;
+  padding: 6px 6px 14px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(250px, 26vw, 320px);
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 6px;
+  scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, #000 88%, transparent);
+}
+.qa-list.at-end {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.qa-list::-webkit-scrollbar {
+  display: none;
+}
+.qa-item {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 16px 20px 18px;
+  background: rgba(250, 249, 245, 0.7);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.qa-item:hover {
+  border-color: rgba(28, 28, 26, 0.35);
+  box-shadow: var(--glow);
+}
+.qa-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.qa-av {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gs1);
+  color: #8a6400;
+  font-weight: 700;
+  font-size: 12.5px;
+}
+.qa-who {
+  font-size: 14px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qa-time {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.qa-q {
+  align-self: flex-start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px 18px 18px 6px;
+  padding: 9px 15px;
+  font-size: 15px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.qa-a {
+  display: flex;
+  gap: 10px;
+  margin: 12px 0 0 6px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.qa-a::before {
+  content: "\21B3";
+  color: var(--muted);
+  flex: none;
+}
+.qa-empty {
+  grid-column: 1 / -1;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 24px;
+  padding: 22px;
+  text-align: center;
+}
+.qa-skel {
+  height: 132px;
+  border-radius: 24px;
+  background: linear-gradient(90deg, rgba(28, 28, 26, 0.04), rgba(28, 28, 26, 0.08), rgba(28, 28, 26, 0.04));
+  background-size: 200% 100%;
+  animation: qaShimmer 1.2s linear infinite;
+}
+@keyframes qaShimmer {
+  to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-dot,
+  .ac.is-sent .ac-row,
+  .qa-skel { animation: none; }
+}
+
+@media (max-width: 820px) {
+  .ac-row {
+    grid-template-columns: 1fr;
+  }
+  .ac-row > * {
+    grid-column: 1 !important;
+    grid-row: auto !important;
+  }
+  .ac button.btn-o {
+    justify-self: start;
+  }
+  .ac-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: -4px 0 4px;
+  }
+  .ac-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .ac-chips button {
+    flex: none;
+  }
+  .qa-nav {
+    display: none;
+  }
+  .qa-list {
+    grid-auto-columns: 82%;
+  }
+}
