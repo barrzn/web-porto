@@ -141,9 +141,9 @@ declare module 'astro:content' {
 
 	type ContentEntryMap = {
 		"blog": {
-"building-fast-accessible-portfolio.md": {
-	id: "building-fast-accessible-portfolio.md";
-  slug: "building-fast-accessible-portfolio";
+"blog1.md": {
+	id: "blog1.md";
+  slug: "blog1";
   body: string;
   collection: "blog";
   data: InferEntrySchema<"blog">

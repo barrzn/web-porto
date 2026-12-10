@@ -126,6 +126,7 @@ html.fx #blog {
 .bl-feat .bl-cover {
   aspect-ratio: 4 / 3;
 }
+
 .bl-feat h3 {
   margin: 0 0 14px;
   font: 600 clamp(26px, 3.2vw, 40px)/1.15 var(--font-display);
